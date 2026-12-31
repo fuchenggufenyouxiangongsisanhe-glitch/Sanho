@@ -94,7 +94,7 @@ def page_cover(se, prods, hero, faces=None):
     d.line((114, y + 62 + size + 56, 214, y + 62 + size + 56), fill=ORANGE, width=4)
     info = '　'.join(x for x in [tname, re.sub(r'x', '×', se.get('size') or ''), f'{len(prods)} 款'] if x)
     text(d, (114, y + 62 + size + 92), info, 34, 300, sub, 'la', 4)
-    text(d, (S - 110, S - 96), f"{se.get('brand') or '三和磁磚'} · 電子目錄 {datetime.date.today():%Y.%m}", 24, 300, sub, 'rm', 3)
+    text(d, (S - 110, S - 96), f"{se.get('brand') or '三和磁磚'} · 電子目錄", 24, 300, sub, 'rm', 3)
     return page
 
 def page_product(se, p, face, n):
@@ -182,7 +182,7 @@ def make(sid):
         path = f'{out}{i + 1:02d}.jpg'; pg.save(REPO + path, quality=88, optimize=True); paths.append('/' + path)
     cat = '樓梯磚' if se.get('type') == 'stair' else '六角磚' if se.get('type') == 'hexagon' else \
           ('石質外牆磚' if '石質' in (se.get('category') or '') else '石英外牆磚') if se.get('type') == 'exterior' else '石英磚'
-    json.dump(dict(title=f"六角磚 {se['name']} 系列" if se['name'] in ('A', 'B') else se['name'], category=cat, date=f'{datetime.date.today():%Y-%m}', cover=paths[0], pages=paths[1:], series=str(sid)),
+    json.dump(dict(title=f"六角磚 {se['name']} 系列" if se['name'] in ('A', 'B') else se['name'], category=cat, date='', cover=paths[0], pages=paths[1:], series=str(sid)),
               open(f'{REPO}content/catalogs/{cid}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
     print(f'catalogue {cid}: {se["name"]}  {len(pages)} pages'); return cid
 

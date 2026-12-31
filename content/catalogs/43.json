@@ -1,18 +1,18 @@
 {
-  "title": "拉菲",
+  "title": "雲英岩",
   "category": "石英磚",
-  "date": "2021-01",
-  "cover": "/media/catalogs/43/1611622424628244338.jpg",
+  "date": "",
+  "cover": "/media/catalogs/43/01.jpg",
   "pages": [
-    "/media/catalogs/43/1611622409697885806.jpg",
-    "/media/catalogs/43/1611622409258470420.jpg",
-    "/media/catalogs/43/1611622409634620101.jpg",
-    "/media/catalogs/43/1611622409051339300.jpg",
-    "/media/catalogs/43/1611622409681385671.jpg",
-    "/media/catalogs/43/1611622409133059740.jpg",
-    "/media/catalogs/43/1611622410955456047.jpg",
-    "/media/catalogs/43/1611622410005387862.jpg",
-    "/media/catalogs/43/1611622410987304178.jpg",
-    "/media/catalogs/43/1611622410180796137.jpg"
-  ]
+    "/media/catalogs/43/02.jpg",
+    "/media/catalogs/43/03.jpg",
+    "/media/catalogs/43/04.jpg",
+    "/media/catalogs/43/05.jpg",
+    "/media/catalogs/43/06.jpg",
+    "/media/catalogs/43/07.jpg",
+    "/media/catalogs/43/08.jpg",
+    "/media/catalogs/43/09.jpg",
+    "/media/catalogs/43/10.jpg"
+  ],
+  "series": "113"
 }

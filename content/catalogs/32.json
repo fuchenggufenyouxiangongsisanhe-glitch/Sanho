@@ -1,14 +1,20 @@
 {
-  "title": "清雅",
-  "category": "石英外牆磚",
-  "date": "2019-06",
-  "cover": "/media/catalogs/32/1561624729135774995.jpg",
+  "title": "里米尼",
+  "category": "石英磚",
+  "date": "",
+  "cover": "/media/catalogs/32/01.jpg",
   "pages": [
-    "/media/catalogs/32/1561624718769701827.jpg",
-    "/media/catalogs/32/1561624717221807541.jpg",
-    "/media/catalogs/32/1561624718113831805.jpg",
-    "/media/catalogs/32/1561624718877590983.jpg",
-    "/media/catalogs/32/1561624718685640156.jpg",
-    "/media/catalogs/32/1561624718399561259.jpg"
-  ]
+    "/media/catalogs/32/02.jpg",
+    "/media/catalogs/32/03.jpg",
+    "/media/catalogs/32/04.jpg",
+    "/media/catalogs/32/05.jpg",
+    "/media/catalogs/32/06.jpg",
+    "/media/catalogs/32/07.jpg",
+    "/media/catalogs/32/08.jpg",
+    "/media/catalogs/32/09.jpg",
+    "/media/catalogs/32/10.jpg",
+    "/media/catalogs/32/11.jpg",
+    "/media/catalogs/32/12.jpg"
+  ],
+  "series": "97"
 }

@@ -1,20 +1,18 @@
 {
-  "title": "銹岩",
-  "category": "石質外牆磚",
-  "date": "2019-06",
-  "cover": "/media/catalogs/36/1561625125101619350.jpg",
+  "title": "六角磚 B 系列",
+  "category": "六角磚",
+  "date": "",
+  "cover": "/media/catalogs/36/01.jpg",
   "pages": [
-    "/media/catalogs/36/1561625084369900899.jpg",
-    "/media/catalogs/36/1561625117608865101.jpg",
-    "/media/catalogs/36/1561625117390487013.jpg",
-    "/media/catalogs/36/1561625117631613219.jpg",
-    "/media/catalogs/36/1561625117263784671.jpg",
-    "/media/catalogs/36/1561625084836366211.jpg",
-    "/media/catalogs/36/1561625084251889394.jpg",
-    "/media/catalogs/36/1561625085140379586.jpg",
-    "/media/catalogs/36/1561625085725486293.jpg",
-    "/media/catalogs/36/1561625085604889863.jpg",
-    "/media/catalogs/36/1561625085062238519.jpg",
-    "/media/catalogs/36/1561625084920244989.jpg"
-  ]
+    "/media/catalogs/36/02.jpg",
+    "/media/catalogs/36/03.jpg",
+    "/media/catalogs/36/04.jpg",
+    "/media/catalogs/36/05.jpg",
+    "/media/catalogs/36/06.jpg",
+    "/media/catalogs/36/07.jpg",
+    "/media/catalogs/36/08.jpg",
+    "/media/catalogs/36/09.jpg",
+    "/media/catalogs/36/10.jpg"
+  ],
+  "series": "102"
 }

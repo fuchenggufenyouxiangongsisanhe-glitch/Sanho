@@ -1,16 +1,16 @@
 {
-  "title": "老木紋",
-  "category": "石英磚",
-  "date": "2019-06",
-  "cover": "/media/catalogs/13/1561621742139661368.jpg",
+  "title": "煌斑岩",
+  "category": "石英外牆磚",
+  "date": "",
+  "cover": "/media/catalogs/13/01.jpg",
   "pages": [
-    "/media/catalogs/13/1561621698012825796.jpg",
-    "/media/catalogs/13/1561621699029668107.jpg",
-    "/media/catalogs/13/1561621699441067199.jpg",
-    "/media/catalogs/13/1561621699749457251.jpg",
-    "/media/catalogs/13/1561621699688788620.jpg",
-    "/media/catalogs/13/1561621699404413341.jpg",
-    "/media/catalogs/13/1561621699698326176.jpg",
-    "/media/catalogs/13/1561621699591781195.jpg"
-  ]
+    "/media/catalogs/13/02.jpg",
+    "/media/catalogs/13/03.jpg",
+    "/media/catalogs/13/04.jpg",
+    "/media/catalogs/13/05.jpg",
+    "/media/catalogs/13/06.jpg",
+    "/media/catalogs/13/07.jpg",
+    "/media/catalogs/13/08.jpg"
+  ],
+  "series": "67"
 }

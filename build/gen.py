@@ -285,7 +285,7 @@ for a in RAW['catalogs']:
     pages = [m for m in (mm(x) for x in a.get('pages') or []) if m]
     CATALOGS.append(dict(id=a['slug'], title=a.get('title') or a['slug'], date=str(a.get('date') or '')[:7], cid=next(c['cid'] for c in CAT_CATS if c['name'] == cat), cat=cat,
                          href=f"catalogs/{slugify(a['slug']) or len(CATALOGS) + 1}.html", cover_m=mm(a.get('cover')) or (pages[0] if pages else None), pages_m=pages))
-CATALOGS.sort(key=lambda a: (a['date'] or '0', a['id']), reverse=True)
+CATALOGS.sort(key=lambda a: (a['date'] or '0', int(a['id']) if str(a['id']).isdigit() else 0), reverse=True)
 
 area_names = []
 for d in DEALER_DATA:

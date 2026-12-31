@@ -1,16 +1,16 @@
 {
-  "title": "砂岩",
-  "category": "石英磚",
-  "date": "2019-06",
-  "cover": "/media/catalogs/23/1561624043731517721.jpg",
+  "title": "銹岩(客訂品)",
+  "category": "石質外牆磚",
+  "date": "",
+  "cover": "/media/catalogs/23/01.jpg",
   "pages": [
-    "/media/catalogs/23/1561623843501187646.jpg",
-    "/media/catalogs/23/1561623843626769685.jpg",
-    "/media/catalogs/23/1561623842448891891.jpg",
-    "/media/catalogs/23/1561623843680541497.jpg",
-    "/media/catalogs/23/1561623843506562707.jpg",
-    "/media/catalogs/23/1561623843360907922.jpg",
-    "/media/catalogs/23/1561623844480123656.jpg",
-    "/media/catalogs/23/1561623844756494988.jpg"
-  ]
+    "/media/catalogs/23/02.jpg",
+    "/media/catalogs/23/03.jpg",
+    "/media/catalogs/23/04.jpg",
+    "/media/catalogs/23/05.jpg",
+    "/media/catalogs/23/06.jpg",
+    "/media/catalogs/23/07.jpg",
+    "/media/catalogs/23/08.jpg"
+  ],
+  "series": "77"
 }

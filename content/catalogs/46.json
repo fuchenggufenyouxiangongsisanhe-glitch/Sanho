@@ -1,18 +1,14 @@
 {
-  "title": "雨花石 RIVER STONE",
+  "title": "黑曜石",
   "category": "石英磚",
-  "date": "2026-12",
+  "date": "",
   "cover": "/media/catalogs/46/01.jpg",
   "pages": [
     "/media/catalogs/46/02.jpg",
     "/media/catalogs/46/03.jpg",
     "/media/catalogs/46/04.jpg",
     "/media/catalogs/46/05.jpg",
-    "/media/catalogs/46/06.jpg",
-    "/media/catalogs/46/07.jpg",
-    "/media/catalogs/46/08.jpg",
-    "/media/catalogs/46/09.jpg",
-    "/media/catalogs/46/10.jpg"
+    "/media/catalogs/46/06.jpg"
   ],
-  "series": "12"
+  "series": "118"
 }

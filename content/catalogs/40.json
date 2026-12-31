@@ -1,12 +1,14 @@
 {
-  "title": "泥木岩",
-  "category": "石英磚",
+  "title": "板岩石英磚",
+  "category": "樓梯磚",
   "date": "",
-  "cover": "/media/catalogs/40/1582686292704279373.jpg",
+  "cover": "/media/catalogs/40/01.jpg",
   "pages": [
-    "/media/catalogs/40/1582686290814668055.jpg",
-    "/media/catalogs/40/1582686290585307224.jpg",
-    "/media/catalogs/40/1582686291858126950.jpg",
-    "/media/catalogs/40/1582686291620059395.jpg"
-  ]
+    "/media/catalogs/40/02.jpg",
+    "/media/catalogs/40/03.jpg",
+    "/media/catalogs/40/04.jpg",
+    "/media/catalogs/40/05.jpg",
+    "/media/catalogs/40/06.jpg"
+  ],
+  "series": "108"
 }

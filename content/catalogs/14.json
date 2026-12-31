@@ -1,16 +1,22 @@
 {
-  "title": "崗石",
-  "category": "石英磚",
-  "date": "2019-06",
-  "cover": "/media/catalogs/14/1561621885432299090.jpg",
+  "title": "城堡古岩",
+  "category": "石英外牆磚",
+  "date": "",
+  "cover": "/media/catalogs/14/01.jpg",
   "pages": [
-    "/media/catalogs/14/1561621818730799452.jpg",
-    "/media/catalogs/14/1561621818112139290.jpg",
-    "/media/catalogs/14/1561621818899499304.jpg",
-    "/media/catalogs/14/1561621818343579082.jpg",
-    "/media/catalogs/14/1561621819337057888.jpg",
-    "/media/catalogs/14/1561621819276658594.jpg",
-    "/media/catalogs/14/1561621819276852653.jpg",
-    "/media/catalogs/14/1561621819647736257.jpg"
-  ]
+    "/media/catalogs/14/02.jpg",
+    "/media/catalogs/14/03.jpg",
+    "/media/catalogs/14/04.jpg",
+    "/media/catalogs/14/05.jpg",
+    "/media/catalogs/14/06.jpg",
+    "/media/catalogs/14/07.jpg",
+    "/media/catalogs/14/08.jpg",
+    "/media/catalogs/14/09.jpg",
+    "/media/catalogs/14/10.jpg",
+    "/media/catalogs/14/11.jpg",
+    "/media/catalogs/14/12.jpg",
+    "/media/catalogs/14/13.jpg",
+    "/media/catalogs/14/14.jpg"
+  ],
+  "series": "68"
 }

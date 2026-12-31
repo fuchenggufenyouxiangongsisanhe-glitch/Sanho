@@ -1,18 +1,14 @@
 {
-  "title": "城堡古岩",
-  "category": "石英外牆磚",
-  "date": "2019-06",
-  "cover": "/media/catalogs/29/1561624540178141573.jpg",
+  "title": "磐石",
+  "category": "石英磚",
+  "date": "",
+  "cover": "/media/catalogs/29/01.jpg",
   "pages": [
-    "/media/catalogs/29/1561624499399084919.jpg",
-    "/media/catalogs/29/1561624499255551131.jpg",
-    "/media/catalogs/29/1561624499950021645.jpg",
-    "/media/catalogs/29/1561624500964017447.jpg",
-    "/media/catalogs/29/1561624500199276501.jpg",
-    "/media/catalogs/29/1561624500033685565.jpg",
-    "/media/catalogs/29/1561624498533804673.jpg",
-    "/media/catalogs/29/1561624499796395116.jpg",
-    "/media/catalogs/29/1561624499694253062.jpg",
-    "/media/catalogs/29/1561624499870137090.jpg"
-  ]
+    "/media/catalogs/29/02.jpg",
+    "/media/catalogs/29/03.jpg",
+    "/media/catalogs/29/04.jpg",
+    "/media/catalogs/29/05.jpg",
+    "/media/catalogs/29/06.jpg"
+  ],
+  "series": "92"
 }

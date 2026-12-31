@@ -1,7 +1,7 @@
 {
-  "title": "澄品 CHENG PIN",
-  "category": "石英外牆磚",
-  "date": "2026-12",
+  "title": "福木",
+  "category": "石質外牆磚",
+  "date": "",
   "cover": "/media/catalogs/48/01.jpg",
   "pages": [
     "/media/catalogs/48/02.jpg",
@@ -10,7 +10,9 @@
     "/media/catalogs/48/05.jpg",
     "/media/catalogs/48/06.jpg",
     "/media/catalogs/48/07.jpg",
-    "/media/catalogs/48/08.jpg"
+    "/media/catalogs/48/08.jpg",
+    "/media/catalogs/48/09.jpg",
+    "/media/catalogs/48/10.jpg"
   ],
-  "series": "32"
+  "series": "120"
 }

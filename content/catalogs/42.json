@@ -1,20 +1,16 @@
 {
-  "title": "里米尼",
-  "category": "石英磚",
-  "date": "2021-01",
-  "cover": "/media/catalogs/42/1611622377961499371.jpg",
+  "title": "山川岩-淨系列",
+  "category": "石質外牆磚",
+  "date": "",
+  "cover": "/media/catalogs/42/01.jpg",
   "pages": [
-    "/media/catalogs/42/1611622355685915349.jpg",
-    "/media/catalogs/42/1611622355826789449.jpg",
-    "/media/catalogs/42/1611622355269738543.jpg",
-    "/media/catalogs/42/1611622356656503230.jpg",
-    "/media/catalogs/42/1611622356582536570.jpg",
-    "/media/catalogs/42/1611622356402730132.jpg",
-    "/media/catalogs/42/1611622356863748030.jpg",
-    "/media/catalogs/42/1611622356229183545.jpg",
-    "/media/catalogs/42/1611622356358759837.jpg",
-    "/media/catalogs/42/1611622357085575549.jpg",
-    "/media/catalogs/42/1611622357527367145.jpg",
-    "/media/catalogs/42/1611622357930319396.jpg"
-  ]
+    "/media/catalogs/42/02.jpg",
+    "/media/catalogs/42/03.jpg",
+    "/media/catalogs/42/04.jpg",
+    "/media/catalogs/42/05.jpg",
+    "/media/catalogs/42/06.jpg",
+    "/media/catalogs/42/07.jpg",
+    "/media/catalogs/42/08.jpg"
+  ],
+  "series": "110"
 }

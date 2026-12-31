@@ -1,14 +1,14 @@
 {
-  "title": "山塔那化石",
-  "category": "石英磚",
+  "title": "樓梯止滑條",
+  "category": "樓梯磚",
   "date": "",
-  "cover": "/media/catalogs/39/1582686257037691073.jpg",
+  "cover": "/media/catalogs/39/01.jpg",
   "pages": [
-    "/media/catalogs/39/1582686251155798444.jpg",
-    "/media/catalogs/39/1582686251868072734.jpg",
-    "/media/catalogs/39/1582686252660742815.jpg",
-    "/media/catalogs/39/1582686252107985926.jpg",
-    "/media/catalogs/39/1582686252035615612.jpg",
-    "/media/catalogs/39/1582686252707477351.jpg"
-  ]
+    "/media/catalogs/39/02.jpg",
+    "/media/catalogs/39/03.jpg",
+    "/media/catalogs/39/04.jpg",
+    "/media/catalogs/39/05.jpg",
+    "/media/catalogs/39/06.jpg"
+  ],
+  "series": "107"
 }
