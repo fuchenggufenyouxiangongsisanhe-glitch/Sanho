@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }}｜{% endif %}{{ site.name }}</title>
+<meta name="description" content="{{ description or site.description }}">
+<meta property="og:title" content="{% if title %}{{ title }}｜{% endif %}{{ site.name }}">
+<meta property="og:description" content="{{ description or site.description }}">
+<meta property="og:type" content="website">
+{% if og_image %}<meta property="og:image" content="{{ root }}{{ og_image }}">{% endif %}
+<link rel="icon" href="{{ root }}assets/brand/favicon.png">
+<link rel="apple-touch-icon" href="{{ root }}assets/brand/touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="{{ root }}assets/site.css?v={{ ver }}" rel="stylesheet">
+</head>
+<body class="{{ body_class }}">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="{{ root }}index.html" aria-label="{{ site.name }} 首頁">
+      <img class="logo-dark" src="{{ root }}assets/brand/logo.png" alt="SANHO 三和磁磚" width="120" height="60">
+      <img class="logo-light" src="{{ root }}assets/brand/logo-light.png" alt="" width="120" height="60" aria-hidden="true">
+    </a>
+    <nav class="nav" id="nav" aria-label="主選單">
+      <ul>
+      {% for n in nav %}
+        <li class="{{ 'has-sub ' if n.sub }}{{ 'is-current' if n.key == section }}">
+          <a href="{{ root }}{{ n.href }}">{{ n.label }}</a>
+          {% if n.sub %}
+          <button class="sub-toggle" type="button" aria-label="展開{{ n.label }}子選單" aria-expanded="false"></button>
+          <ul class="sub">
+            {% for s in n.sub %}<li><a href="{{ root }}{{ s.href }}">{{ s.label }}</a></li>{% endfor %}
+          </ul>
+          {% endif %}
+        </li>
+      {% endfor %}
+      </ul>
+      <a class="nav-tel" href="tel:{{ site.tel_href }}">{{ site.tel }}</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="開啟選單" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-top">
+    <div class="ftr-brand">
+      <img src="{{ root }}assets/brand/logo-light.png" alt="SANHO 三和磁磚" width="180" height="90" loading="lazy">
+      <p>{{ site.company }}</p>
+    </div>
+    <div class="ftr-col">
+      <h2>產品</h2>
+      <ul>
+        {% for t in types %}<li><a href="{{ root }}products/index.html#type={{ t.key }}">{{ t.name }}</a></li>{% endfor %}
+        <li><a href="{{ root }}catalogs/index.html">電子目錄</a></li>
+      </ul>
+    </div>
+    <div class="ftr-col">
+      <h2>認識三和</h2>
+      <ul>
+        <li><a href="{{ root }}about/index.html">公司簡介</a></li>
+        <li><a href="{{ root }}about/history.html">歷年大事紀</a></li>
+        <li><a href="{{ root }}about/certificates.html">認證與證書</a></li>
+        <li><a href="{{ root }}works/index.html">作品實照</a></li>
+        <li><a href="{{ root }}knowledge/index.html">知識寶庫</a></li>
+        <li><a href="{{ root }}news/index.html">最新消息</a></li>
+      </ul>
+    </div>
+    <div class="ftr-col ftr-contact">
+      <h2>聯絡我們</h2>
+      <ul>
+        <li><a href="{{ site.map_url }}" target="_blank" rel="noopener">{{ site.address }}</a></li>
+        <li>電話 <a href="tel:{{ site.tel_href }}">{{ site.tel }}</a></li>
+        <li>傳真 {{ site.fax }}</li>
+        <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+      </ul>
+      <a class="btn btn-line-light" href="{{ root }}dealers/index.html">查詢經銷據點</a>
+    </div>
+  </div>
+  <div class="wrap ftr-btm">
+    <span>© {{ year }} {{ site.company }}</span>
+    <span>網頁產品圖檔僅供參考，正確色澤請以現品為準。</span>
+  </div>
+</footer>
+<button class="totop" id="totop" type="button" aria-label="回到頂端"></button>
+<div class="lb" id="lb" hidden>
+  <button class="lb-x" type="button" aria-label="關閉"></button>
+  <button class="lb-prev" type="button" aria-label="上一張"></button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" type="button" aria-label="下一張"></button>
+  <div class="lb-count"></div>
+</div>
+<script src="{{ root }}assets/site.js?v={{ ver }}" defer></script>
+</body>
+</html>

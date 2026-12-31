@@ -1,0 +1,100 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block main %}
+<section class="hero" id="hero" aria-roledescription="carousel" aria-label="主視覺">
+  <div class="hero-slides">
+    {% for b in hero %}
+    <div class="hero-slide{{ ' is-on' if loop.first }}">
+      <img src="{{ root }}assets/media/{{ b.m.full }}" width="{{ b.m.full_w }}" height="{{ b.m.full_h }}" alt="{{ b.alt }}"{% if not loop.first %} loading="lazy"{% endif %}>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-copy">
+    <p class="eyebrow">SANHO TILE · SINCE 1965 · YINGGE</p>
+    <h1>{% for line in (site.home_title or "").split("\n") %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</h1>
+    <p>{{ site.home_text }}</p>
+    <div class="hero-btns">
+      <a class="btn btn-solid" href="{{ root }}products/index.html">瀏覽產品</a>
+      <a class="btn btn-line-light" href="{{ root }}catalogs/index.html">電子目錄</a>
+    </div>
+  </div>
+  {% if hero|length > 1 %}
+  <div class="hero-dots" role="tablist">
+    {% for b in hero %}<button type="button" class="{{ 'is-on' if loop.first }}" aria-label="第 {{ loop.index }} 張"></button>{% endfor %}
+  </div>
+  {% endif %}
+</section>
+
+<section class="sec intro">
+  <div class="wrap intro-in">
+    <div class="intro-text">
+      <p class="eyebrow">ABOUT SANHO</p>
+      <h2>{% for line in (site.home_about_title or "").split("\n") %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</h2>
+      <p>{{ site.home_about_text }}</p>
+      <a class="more" href="{{ root }}about/index.html">認識三和磁磚</a>
+    </div>
+    <ul class="facts">
+      {% for f in facts %}<li><strong>{{ f.big }}</strong><span>{{ f.small }}</span></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec-paper">
+  <div class="wrap">
+    {{ m.head('PRODUCTS', '產品類別', '依用途挑選，找到最適合空間的磚。') }}
+    <div class="type-grid">
+      {% for t in types %}
+      <a class="type-card" href="{{ root }}products/index.html#type={{ t.key }}">
+        {{ m.img(t.thumb, alt=t.name, size='full') }}
+        <div class="type-card-txt"><span>{{ t.en }}</span><h3>{{ t.name }}</h3><p>{{ t.count }} 個系列</p></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    {{ m.head('SERIES', '精選系列') }}
+    <div class="grid grid-4">
+      {% for s in featured %}{{ m.series_card(s) }}{% endfor %}
+    </div>
+    <p class="center"><a class="btn btn-line" href="{{ root }}products/index.html">全部 {{ series_count }} 個系列</a></p>
+  </div>
+</section>
+
+<section class="sec sec-dark">
+  <div class="wrap">
+    {{ m.head('PROJECTS', '作品實照', '看看三和磁磚在真實建築與空間裡的樣子。') }}
+    <div class="mosaic">
+      {% for a in works %}
+      <a class="mosaic-item" href="{{ root }}{{ a.href }}">
+        {{ m.img(a.cover_m, alt=a.title, size='full') }}
+        <span><em>{{ a.cat }}</em>{{ a.title }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="center"><a class="btn btn-line-light" href="{{ root }}works/index.html">更多作品</a></p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap two-col">
+    <div>
+      {{ m.head('KNOWLEDGE', '知識寶庫') }}
+      <ul class="list-links">
+        {% for k in knowledge[:4] %}<li><a href="{{ root }}{{ k.href }}"><span>{{ k.title }}</span><time>{{ k.date }}</time></a></li>{% endfor %}
+      </ul>
+      <a class="more" href="{{ root }}knowledge/index.html">全部文章</a>
+    </div>
+    <div>
+      {{ m.head('NEWS', '最新消息') }}
+      <ul class="list-links">
+        {% for k in news[:4] %}<li><a href="{{ root }}{{ k.href }}"><span>{{ k.title }}</span><time>{{ k.date }}</time></a></li>{% endfor %}
+      </ul>
+      <a class="more" href="{{ root }}news/index.html">全部消息</a>
+    </div>
+  </div>
+</section>
+{{ m.cta() }}
+{% endblock %}

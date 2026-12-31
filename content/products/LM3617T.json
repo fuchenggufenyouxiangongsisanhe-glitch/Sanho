@@ -1,0 +1,32 @@
+{
+  "name": "LM3617T",
+  "no": "LM3617T",
+  "series": "12",
+  "order": 8,
+  "spec": [
+    "＊299*299 mm",
+    "15片/箱，22公斤",
+    "36片/坪",
+    "＊299*600 mm",
+    "8片/箱，29公斤",
+    "18片/坪",
+    "＊凍石模面"
+  ],
+  "features": [
+    "吸水率低",
+    "耐磨耗",
+    "易清洗",
+    "強度高"
+  ],
+  "spaces": [
+    "室內地板",
+    "室內牆壁"
+  ],
+  "laying": [
+    "齊貼",
+    "8:2貼法"
+  ],
+  "cover": "/media/products/swatch/1451891648472222942.jpg",
+  "brick": "/media/products/brick/LM3617-2.jpg",
+  "scene": "/media/products/scene/1451891648534037547.jpg"
+}

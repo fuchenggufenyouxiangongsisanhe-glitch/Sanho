@@ -1,0 +1,41 @@
+{
+  "name": "三和磁磚 SANHO",
+  "company": "福和窯業股份有限公司 / 福誠股份有限公司",
+  "description": "三和磁磚 SANHO，1965 年創立於鶯歌的窯廠，專業生產數位噴墨石英磚、地壁磚、外牆磚、樓梯磚與六角磚。",
+  "address": "新北市鶯歌區文化路324巷23號",
+  "zip": "239",
+  "tel": "(02) 2679-4396",
+  "fax": "(02) 2679-9449",
+  "fax2": "(02) 8677-5669",
+  "email": "fuchen.co@msa.hinet.net",
+  "home_title": "把大自然的紋理\n燒進每一片磚",
+  "home_text": "來自鶯歌的窯廠，半世紀專注石英磚、地壁磚與外牆磚的研發製造。",
+  "home_about_title": "半世紀的窯火，\n只為一片好磚",
+  "home_about_text": "1965 年創立於鶯歌，我們從壁磚起家，一路引進歐洲自動化生產線與數位噴墨技術，持續開發新的模面與色彩。巴伐利亞、挪威森林、極光等系列，都是這份堅持的成果。",
+  "hero": [
+    {
+      "image": "/media/scenes/HD660012-合.jpg"
+    },
+    {
+      "image": "/media/scenes/HD300803.jpg"
+    },
+    {
+      "image": "/media/scenes/F80711-F80713-F80716.jpg"
+    },
+    {
+      "image": "/media/scenes/福和厚磚_HD60205TT-HD60201T-合.jpg"
+    },
+    {
+      "image": "/media/scenes/HD120013-合.jpg"
+    }
+  ],
+  "page_banners": [
+    "/media/scenes/HD660012-合.jpg",
+    "/media/scenes/HD300803.jpg",
+    "/media/scenes/F80711-F80713-F80716.jpg",
+    "/media/scenes/福和厚磚_HD60205TT-HD60201T-合.jpg",
+    "/media/scenes/HD120013-合.jpg",
+    "/media/scenes/HD660021.jpg",
+    "/media/scenes/HD300812.jpg"
+  ]
+}

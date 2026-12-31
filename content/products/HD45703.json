@@ -1,0 +1,28 @@
+{
+  "name": "HD45703",
+  "no": "HD45703",
+  "series": "79",
+  "order": 3,
+  "spec": [
+    "15片/箱",
+    "16.5公斤",
+    "48片/坪"
+  ],
+  "features": [
+    "吸水率低",
+    "耐磨耗",
+    "強度高",
+    "防滑度高"
+  ],
+  "spaces": [
+    "室內地板",
+    "室內牆壁"
+  ],
+  "laying": [
+    "齊貼",
+    "8:2分法"
+  ],
+  "cover": "/media/products/swatch/1561617009168495651.jpg",
+  "brick": "/media/products/brick/HD45703-1000x500.png",
+  "scene": "/media/scenes/Y62100-HD45703效果圖.jpg"
+}

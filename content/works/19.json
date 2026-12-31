@@ -1,0 +1,28 @@
+{
+  "title": "墨畫石",
+  "category": "石英磚",
+  "order": 19,
+  "cover": "/media/works/19/1562201783317424636.jpg",
+  "photos": [
+    {
+      "image": "/media/works/19/1562201606802322229.jpg",
+      "caption": "台南-DA30213"
+    },
+    {
+      "image": "/media/works/19/1562201606163160513.jpg",
+      "caption": "台南-DA30213"
+    },
+    {
+      "image": "/media/works/19/1562201612689285929.jpg",
+      "caption": "台南-DA30212"
+    },
+    {
+      "image": "/media/works/19/1562201625382845087.jpg",
+      "caption": "台南-DA30213"
+    },
+    {
+      "image": "/media/works/19/1562201632330382660.jpg",
+      "caption": "台南-DA30213"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "F80713",
+  "no": "F80713",
+  "series": "120",
+  "order": 3,
+  "spec": [
+    "90 片/箱",
+    "15.3公斤",
+    "220片/坪"
+  ],
+  "features": [
+    "樣式多變",
+    "色彩豐富"
+  ],
+  "spaces": [
+    "室外牆壁",
+    "女兒牆",
+    "陽台"
+  ],
+  "laying": [
+    "齊貼",
+    "8:2貼法"
+  ],
+  "cover": "/media/products/swatch/1748313647581626105.jpg",
+  "brick": "/media/products/brick/F80713_1000x500.png",
+  "scene": "/media/scenes/F80711-F80713-F80716.jpg"
+}

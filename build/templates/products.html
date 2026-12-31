@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block main %}
+{{ m.pagehead('PRODUCTS', '產品總覽', [{'label':'產品總覽'}], banner, '共 ' ~ series|length ~ ' 個系列、' ~ product_count ~ ' 款產品。可依類別、尺寸與適用空間篩選，或直接輸入型號。') }}
+<section class="sec sec-tight">
+  <div class="wrap">
+    <form class="filter" id="filter" role="search" aria-label="產品篩選">
+      <div class="filter-row">
+        <span class="filter-label">類別</span>
+        <div class="chips" data-group="type">
+          <button type="button" class="chip is-on" data-v="">全部</button>
+          {% for t in types %}<button type="button" class="chip" data-v="{{ t.key }}">{{ t.name }}</button>{% endfor %}
+        </div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">尺寸</span>
+        <div class="chips" data-group="size">
+          <button type="button" class="chip is-on" data-v="">全部</button>
+          {% for s in sizes %}<button type="button" class="chip" data-v="{{ s.key }}">{{ s.label }}</button>{% endfor %}
+        </div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">空間</span>
+        <div class="chips" data-group="space">
+          <button type="button" class="chip is-on" data-v="">全部</button>
+          {% for s in spaces %}<button type="button" class="chip" data-v="{{ s }}">{{ s }}</button>{% endfor %}
+        </div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">品牌</span>
+        <div class="chips" data-group="brand">
+          <button type="button" class="chip is-on" data-v="">全部</button>
+          {% for b in brands %}<button type="button" class="chip" data-v="{{ b.id }}">{{ b.name }}</button>{% endfor %}
+        </div>
+      </div>
+      <div class="filter-row filter-search">
+        <label class="filter-label" for="q">型號</label>
+        <input id="q" type="search" placeholder="輸入型號或系列名稱，例如 HD120011、威尼斯" autocomplete="off">
+        <button type="reset" class="filter-reset">清除篩選</button>
+      </div>
+    </form>
+    <p class="filter-count" id="filter-count" aria-live="polite"></p>
+    <div class="grid grid-4" id="series-grid">
+      {% for s in series %}{{ m.series_card(s) }}{% endfor %}
+    </div>
+    <div class="grid grid-5 model-hits" id="model-hits" hidden></div>
+    <p class="empty" id="filter-empty" hidden>找不到符合條件的產品，請放寬篩選條件或<a href="{{ root }}contact/index.html">與我們聯絡</a>。</p>
+  </div>
+</section>
+<script id="model-index" type="application/json">{{ model_index }}</script>
+{{ m.cta() }}
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block main %}
+{{ m.pagehead('ABOUT', page_title, [{'label':'關於我們','href':'about/index.html'},{'label':page_title}], banner) }}
+<section class="sec sec-tight">
+  <div class="wrap">
+    <div class="tabs tabs-links">
+      <a class="tab{{ ' is-on' if sub=='company' }}" href="{{ root }}about/index.html">公司簡介</a>
+      <a class="tab{{ ' is-on' if sub=='history' }}" href="{{ root }}about/history.html">歷年大事紀</a>
+      <a class="tab{{ ' is-on' if sub=='certs' }}" href="{{ root }}about/certificates.html">認證與證書</a>
+    </div>
+    {% if sub == 'company' %}
+    <div class="about">
+      <div class="about-text">
+        <p class="eyebrow">SINCE 1965</p>
+        <h2>{% for line in about_heading.split("\n") %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</h2>
+        {% for para in company_paras %}<p>{{ para }}</p>{% endfor %}
+        <a class="more" href="{{ root }}about/history.html">看看我們一路走來的歷程</a>
+      </div>
+      <div class="about-pic">{{ m.img(about_pic, alt='三和磁磚', size='full') }}</div>
+    </div>
+    <ul class="facts facts-wide">
+      {% for f in facts %}<li><strong>{{ f.big }}</strong><span>{{ f.small }}</span></li>{% endfor %}
+    </ul>
+    {% elif sub == 'history' %}
+    <div class="timeline">
+      {% for era in history %}
+      <section class="era">
+        <h2>{{ era.label }}</h2>
+        <ol>
+          {% for it in era['items'] %}<li><time>{{ it.year }}</time><div>{% for t in it.text %}<p>{{ t }}</p>{% endfor %}</div></li>{% endfor %}
+        </ol>
+      </section>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="lead-in">品質與環保是我們對每一片磚的承諾。點選證書可放大檢視。</p>
+    <div class="grid grid-5 certs">
+      {% for c in certs %}
+      <a class="card cert-card" href="{{ root }}assets/media/{{ c.full_m.full if c.full_m else c.thumb_m.full }}" data-lb="cert" data-cap="{{ c.title }}">
+        <div class="card-img is-cert">{{ m.img(c.thumb_m or c.full_m, alt=c.title) }}</div>
+        <div class="card-body"><h3>{{ c.title }}</h3></div>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{{ m.cta() }}
+{% endblock %}

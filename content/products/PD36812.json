@@ -1,0 +1,28 @@
+{
+  "name": "PD36812",
+  "no": "PD36812",
+  "series": "85",
+  "order": 2,
+  "spec": [
+    "8片/箱",
+    "29公斤/箱",
+    "18片/坪"
+  ],
+  "features": [
+    "吸水率低",
+    "耐磨耗",
+    "易清洗",
+    "強度高"
+  ],
+  "spaces": [
+    "室內地板",
+    "室內牆壁"
+  ],
+  "laying": [
+    "齊貼",
+    "8:2分法"
+  ],
+  "cover": "/media/products/swatch/1563342796098426286.jpg",
+  "brick": "/media/products/brick/PD36812_72dpi.png",
+  "scene": "/media/products/scene/1563342797413345945.jpg"
+}

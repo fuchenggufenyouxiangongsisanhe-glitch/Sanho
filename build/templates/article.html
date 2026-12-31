@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block main %}
+<article class="sec sec-top">
+  <div class="wrap wrap-narrow">
+    <nav class="crumbs crumbs-plain" aria-label="麵包屑">
+      <a href="{{ root }}index.html">首頁</a><span aria-hidden="true">/</span><a href="{{ root }}{{ list_href }}">{{ zh }}</a><span aria-hidden="true">/</span><span>{{ a.title }}</span>
+    </nav>
+    <p class="eyebrow"><time>{{ a.date }}</time></p>
+    <h1 class="art-title">{{ a.title }}</h1>
+    <div class="rich">{{ a.body }}</div>
+    <nav class="pager">
+      {% if prev %}<a class="pager-prev" href="{{ root }}{{ prev.href }}"><small>上一篇</small>{{ prev.title }}</a>{% else %}<span></span>{% endif %}
+      <a class="pager-list" href="{{ root }}{{ list_href }}">返回列表</a>
+      {% if next %}<a class="pager-next" href="{{ root }}{{ next.href }}"><small>下一篇</small>{{ next.title }}</a>{% else %}<span></span>{% endif %}
+    </nav>
+  </div>
+</article>
+{% endblock %}

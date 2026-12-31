@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block main %}
+{{ m.pagehead(s.type_en, s.name, [{'label':'產品總覽','href':'products/index.html'},{'label':s.type_name,'href':'products/index.html#type=' ~ s.type_key},{'label':s.name}], None) }}
+<section class="sec sec-tight">
+  <div class="wrap">
+    <dl class="specbar">
+      <div><dt>品牌</dt><dd>{{ s.brand_name }}</dd></div>
+      <div><dt>類別</dt><dd>{{ s.group }}</dd></div>
+      {% if s.size_full %}<div><dt>尺寸</dt><dd>{{ s.size_full }}</dd></div>{% endif %}
+      <div><dt>款式</dt><dd>{{ s.products|length }} 款</dd></div>
+      {% if s.spaces %}<div><dt>適用空間</dt><dd>{{ s.spaces|join('、') }}</dd></div>{% endif %}
+    </dl>
+    {% if s.intro %}<div class="rich series-intro">{{ s.intro }}</div>{% endif %}
+    <div class="grid grid-4 prod-grid">
+      {% for p in s.products %}
+      <a class="card prod-card" href="{{ root }}{{ p.href }}">
+        <div class="card-img is-tile">{{ m.img(p.face_m, alt=p.name) }}</div>
+        <div class="card-body"><h3>{{ p.name }}</h3>{% if p.size_text %}<p class="card-meta">{{ p.size_text }}</p>{% endif %}</div>
+      </a>
+      {% endfor %}
+    </div>
+    {% if not s.products %}<p class="empty">此系列的產品資料整理中，歡迎<a href="{{ root }}contact/index.html">與我們聯絡</a>。</p>{% endif %}
+  </div>
+</section>
+{% if siblings %}
+<section class="sec sec-paper">
+  <div class="wrap">
+    {{ m.head('MORE', '同類別其他系列') }}
+    <div class="grid grid-4">{% for x in siblings %}{{ m.series_card(x) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{{ m.cta() }}
+{% endblock %}

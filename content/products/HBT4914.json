@@ -1,0 +1,27 @@
+{
+  "name": "HBT4914",
+  "no": "HBT4914",
+  "series": "71",
+  "order": 4,
+  "spec": [
+    "100片/箱",
+    "15公斤",
+    "324片/坪"
+  ],
+  "features": [
+    "樣式多變",
+    "色彩豐富"
+  ],
+  "spaces": [
+    "室外牆壁",
+    "女兒牆",
+    "陽台"
+  ],
+  "laying": [
+    "齊貼",
+    "8:2貼法"
+  ],
+  "cover": "/media/products/swatch/1561618860545333381.jpg",
+  "brick": "/media/products/brick/HBT4914_500x1000.png",
+  "scene": "/media/products/scene/1561618860710498069.jpg"
+}

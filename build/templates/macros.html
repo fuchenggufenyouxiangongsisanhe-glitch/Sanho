@@ -1,0 +1,55 @@
+{% macro img(m, cls='', alt='', size='thumb', lazy=True, sizes='') -%}
+{% if m %}<img class="{{ cls }}" src="{{ root }}assets/media/{{ m[size] }}" width="{{ m[size ~ '_w'] }}" height="{{ m[size ~ '_h'] }}" alt="{{ alt }}"{% if lazy %} loading="lazy" decoding="async"{% endif %}>{% else %}<span class="noimg {{ cls }}" role="img" aria-label="{{ alt }}"></span>{% endif %}
+{%- endmacro %}
+
+{% macro head(en, zh, lead='') -%}
+<header class="sec-head">
+  <p class="eyebrow">{{ en }}</p>
+  <h2>{{ zh }}</h2>
+  {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+</header>
+{%- endmacro %}
+
+{% macro pagehead(en, zh, crumbs=[], banner=None, lead='') -%}
+<section class="phead{{ ' has-img' if banner }}">
+  {% if banner %}<img class="phead-bg" src="{{ root }}assets/media/{{ banner.full }}" alt="" width="{{ banner.full_w }}" height="{{ banner.full_h }}">{% endif %}
+  <div class="wrap">
+    <nav class="crumbs" aria-label="麵包屑">
+      <a href="{{ root }}index.html">首頁</a>{% for c in crumbs %}<span aria-hidden="true">/</span>{% if c.href %}<a href="{{ root }}{{ c.href }}">{{ c.label }}</a>{% else %}<span>{{ c.label }}</span>{% endif %}{% endfor %}
+    </nav>
+    <p class="eyebrow">{{ en }}</p>
+    <h1>{{ zh }}</h1>
+    {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+  </div>
+</section>
+{%- endmacro %}
+
+{% macro series_card(s) -%}
+<a class="card series-card" href="{{ root }}{{ s.href }}" data-type="{{ s.type_key }}" data-brand="{{ s.brand }}" data-size="{{ s.size_key }}" data-space="{{ s.spaces|join('|') }}" data-q="{{ s.search }}">
+  <div class="card-img">{{ img(s.thumb, alt=s.name) }}</div>
+  <div class="card-body">
+    <p class="card-meta">{{ s.type_name }}{% if s.size_label %} · {{ s.size_label }}{% endif %}</p>
+    <h3>{{ s.name }}</h3>
+    <div class="swatches" aria-hidden="true">
+      {% for p in s.products[:6] %}{% if p.swatch_m %}<img src="{{ root }}assets/media/{{ p.swatch_m.thumb }}" alt="" width="28" height="28" loading="lazy">{% endif %}{% endfor %}
+      {% if s.products|length > 6 %}<span>+{{ s.products|length - 6 }}</span>{% endif %}
+    </div>
+  </div>
+</a>
+{%- endmacro %}
+
+{% macro cta() -%}
+<section class="cta">
+  <div class="wrap cta-in">
+    <div>
+      <p class="eyebrow">WHERE TO BUY</p>
+      <h2>想看實品？到離您最近的經銷據點</h2>
+      <p>磁磚的色澤與質感，親眼看、親手摸最準確。全台各區都有三和磁磚經銷商為您服務。</p>
+    </div>
+    <div class="cta-btns">
+      <a class="btn btn-solid" href="{{ root }}dealers/index.html">查詢經銷據點</a>
+      <a class="btn btn-line" href="{{ root }}contact/index.html">聯絡我們</a>
+    </div>
+  </div>
+</section>
+{%- endmacro %}

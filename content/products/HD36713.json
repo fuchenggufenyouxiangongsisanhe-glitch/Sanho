@@ -1,0 +1,28 @@
+{
+  "name": "HD36713",
+  "no": "HD36713",
+  "series": "56",
+  "order": 3,
+  "spec": [
+    "8片/箱",
+    "29公斤/箱",
+    "18片/坪"
+  ],
+  "features": [
+    "吸水率低",
+    "耐磨耗",
+    "易清洗",
+    "強度高"
+  ],
+  "spaces": [
+    "室內地板",
+    "室內牆壁"
+  ],
+  "laying": [
+    "齊貼",
+    "8:2分法"
+  ],
+  "cover": "/media/products/swatch/1561613444237716048.jpg",
+  "brick": "/media/products/brick/HD36713_併磚.png",
+  "scene": "/media/products/scene/1561613444118227171.jpg"
+}

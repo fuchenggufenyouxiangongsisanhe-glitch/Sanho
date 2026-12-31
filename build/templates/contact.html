@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block main %}
+{{ m.pagehead('CONTACT', '聯絡我們', [{'label':'聯絡我們'}], banner, '有任何產品或合作問題，歡迎與我們聯繫。') }}
+<section class="sec sec-tight">
+  <div class="wrap contact">
+    <div class="contact-info">
+      <h2>{{ site.company }}</h2>
+      <dl>
+        <div><dt>地址</dt><dd><a href="{{ site.map_url }}" target="_blank" rel="noopener">{{ site.zip }} {{ site.address }}</a></dd></div>
+        <div><dt>電話</dt><dd><a href="tel:{{ site.tel_href }}">{{ site.tel }}</a>（代表號）</dd></div>
+        <div><dt>傳真</dt><dd>{{ site.fax }}<br>{{ site.fax2 }}</dd></div>
+        <div><dt>信箱</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+      </dl>
+      <div class="contact-btns">
+        <a class="btn btn-solid" href="tel:{{ site.tel_href }}">撥打電話</a>
+        <a class="btn btn-line" href="mailto:{{ site.email }}">寄送郵件</a>
+        <a class="btn btn-line" href="{{ site.map_url }}" target="_blank" rel="noopener">開啟地圖</a>
+      </div>
+    </div>
+    <div class="contact-map">
+      <iframe title="三和磁磚位置地圖" src="https://maps.google.com/maps?q={{ site.address|urlencode }}&hl=zh-TW&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+{{ m.cta() }}
+{% endblock %}

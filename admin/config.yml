@@ -1,0 +1,284 @@
+# 三和磁磚 網站管理後台設定
+# 後台網址：https://(網站網址)/admin/
+backend:
+  name: github
+  repo: OWNER/REPO          # 上線時改成實際的 GitHub 帳號/倉庫
+  branch: main
+  commit_messages:
+    create: "新增 {{collection}}：{{slug}}"
+    update: "修改 {{collection}}：{{slug}}"
+    delete: "刪除 {{collection}}：{{slug}}"
+    uploadMedia: "上傳圖片 {{path}}"
+    deleteMedia: "刪除圖片 {{path}}"
+
+locale: zh-TW
+editor:
+  preview: false
+app_title: 三和磁磚 網站管理後台
+logo_url: /assets/brand/touch-icon.png
+
+media_folder: /media/uploads
+public_folder: /media/uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 20000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 90
+          width: 3000
+          height: 3000
+
+collections:
+  - name: products
+    label: 產品
+    label_singular: 產品
+    description: 每一款磁磚一筆。新增後請選擇它所屬的系列，網站會自動把它放進該系列頁面。
+    folder: content/products
+    format: json
+    extension: json
+    create: true
+    slug: "{{fields.no}}"
+    identifier_field: "no"
+    summary: "{{no}}　{{name}}"
+    sortable_fields: ["no", "series", "order"]
+    media_folder: /media/products
+    public_folder: /media/products
+    fields:
+      - { name: "no", label: 型號, widget: string, hint: "例如 HD120011。存檔後會成為網址的一部分，請用英文與數字。" }
+      - { name: name, label: 顯示名稱, widget: string, hint: "通常與型號相同。" }
+      - name: series
+        label: 所屬系列
+        widget: relation
+        collection: series
+        value_field: "{{slug}}"
+        display_fields: ["{{name}}（{{brand}}／{{size}}）"]
+        search_fields: [name]
+        hint: 找不到系列時，請先到「系列」新增。
+      - { name: order, label: 排列順序, widget: number, value_type: int, default: 1, required: false, hint: "同一系列內，數字小的排前面。" }
+      - name: spec
+        label: 規格
+        widget: list
+        required: false
+        field: { name: line, label: 一項規格, widget: string }
+        hint: "一行一項，例如「尺寸：600x600x10mm」「裝箱：4片/箱」「箱重：29公斤/箱」「36片/坪」。"
+      - name: features
+        label: 產品特性
+        widget: select
+        multiple: true
+        required: false
+        options: [吸水率低, 耐磨耗, 強度高, 易清洗, 樣式多變, 色彩豐富, 防滑度高, 有防滑效果, 特殊模花, 獨特仿大自然紋理呈現豐富多層次, "CSN≧0.55"]
+      - name: spaces
+        label: 適用空間
+        widget: select
+        multiple: true
+        required: false
+        options: [室內地板, 室內牆壁, 室外地板, 室外牆壁, 陽台, 女兒牆]
+        hint: 產品總覽頁的「空間」篩選會用到。
+      - name: laying
+        label: 建議貼法
+        widget: select
+        multiple: true
+        required: false
+        options: [齊貼, "8:2貼法", "8:2分法", 自由搭配]
+      - { name: brick, label: 單磚／拼磚圖, widget: image, required: false, hint: "產品頁最上方的主圖，也是「下載單磚圖」提供的檔案。" }
+      - { name: scene, label: 空間情境圖, widget: image, required: false, hint: "鋪貼在空間裡的照片或合成圖，寬度 2000 像素以上最好。" }
+      - { name: cover, label: 小色塊圖, widget: image, required: false, hint: "系列卡片下方的小方塊。沒有的話會自動用單磚圖。" }
+
+  - name: series
+    label: 系列
+    label_singular: 系列
+    description: 例如「威尼斯」「輝長岩」。一個系列底下可以有很多款產品。沒有任何產品的系列不會出現在網站上。
+    folder: content/series
+    format: json
+    extension: json
+    create: true
+    slug: { auto_increment: true }
+    identifier_field: name
+    summary: "{{name}}　{{brand}}／{{size}}"
+    sortable_fields: [name, order, brand]
+    media_folder: /media/series
+    public_folder: /media/series
+    fields:
+      - { name: name, label: 系列名稱, widget: string }
+      - { name: brand, label: 品牌, widget: select, options: [三和磁磚, 三普磁磚], default: 三和磁磚 }
+      - name: type
+        label: 產品類別
+        widget: select
+        default: floor-wall
+        options:
+          - { label: 地壁兩用磚, value: floor-wall }
+          - { label: 地磚, value: floor }
+          - { label: 外牆磚, value: exterior }
+          - { label: 樓梯磚, value: stair }
+          - { label: 六角磚, value: hexagon }
+        hint: 決定它出現在產品總覽的哪一個類別。
+      - { name: category, label: 材質說明, widget: string, required: false, hint: "顯示在系列頁，例如「數位．石英．地壁兩用」。" }
+      - { name: size, label: 尺寸, widget: string, required: false, hint: "例如 600x600x10mm修邊磚。產品總覽頁的「尺寸」篩選會用到。" }
+      - { name: order, label: 排列順序, widget: number, value_type: int, default: 200, hint: "數字大的排前面。新系列想排最前面就填比現有系列更大的數字。" }
+      - { name: intro, label: 系列介紹, widget: markdown, required: false, hint: "可放文字、3D 設計圖 QR code 等，沒有可留白。" }
+
+  - name: works
+    label: 作品實照
+    label_singular: 相簿
+    description: 一個案場或一場活動一本相簿。
+    folder: content/works
+    format: json
+    extension: json
+    create: true
+    slug: { auto_increment: true }
+    identifier_field: title
+    summary: "{{title}}　{{category}}"
+    media_folder: /media/works
+    public_folder: /media/works
+    fields:
+      - { name: title, label: 相簿名稱, widget: string }
+      - { name: category, label: 分類, widget: select, options: [外牆磚, 石英磚, 活動照片], default: 外牆磚 }
+      - { name: order, label: 排列順序, widget: number, value_type: int, default: 100, hint: "數字大的排前面。" }
+      - { name: cover, label: 封面, widget: image, required: false, hint: "不放的話自動用第一張照片。" }
+      - name: photos
+        label: 照片
+        label_singular: 照片
+        widget: list
+        collapsed: true
+        summary: "{{caption}}"
+        fields:
+          - { name: image, label: 照片, widget: image }
+          - { name: caption, label: 說明文字, widget: string, required: false }
+
+  - name: catalogs
+    label: 電子目錄
+    label_singular: 目錄
+    description: 把目錄每一頁存成圖片後依序上傳。
+    folder: content/catalogs
+    format: json
+    extension: json
+    create: true
+    slug: { auto_increment: true }
+    identifier_field: title
+    summary: "{{title}}　{{category}}　{{date}}"
+    media_folder: /media/catalogs
+    public_folder: /media/catalogs
+    fields:
+      - { name: title, label: 目錄名稱, widget: string }
+      - { name: category, label: 分類, widget: select, options: [石英磚, 石英外牆磚, 石質外牆磚], default: 石英磚 }
+      - { name: date, label: 發行年月, widget: string, required: false, hint: "格式 2026-12", pattern: ["^\\d{4}-\\d{2}$", "請填 西元年-月，例如 2026-12"] }
+      - { name: cover, label: 封面, widget: image, required: false, hint: "不放的話自動用第一頁。" }
+      - { name: pages, label: 內頁（依頁碼順序）, widget: image, multiple: true }
+
+  - name: news
+    label: 最新消息
+    label_singular: 消息
+    folder: content/news
+    format: json
+    extension: json
+    create: true
+    slug: { auto_increment: true }
+    identifier_field: title
+    summary: "{{date}}　{{title}}"
+    media_folder: /media/news
+    public_folder: /media/news
+    fields: &article
+      - { name: title, label: 標題, widget: string }
+      - { name: date, label: 日期, widget: datetime, type: date, format: YYYY-MM-DD }
+      - { name: cover, label: 封面圖, widget: image, required: false }
+      - { name: body, label: 內文, widget: markdown }
+
+  - name: knowledge
+    label: 知識寶庫
+    label_singular: 文章
+    folder: content/knowledge
+    format: json
+    extension: json
+    create: true
+    slug: { auto_increment: true }
+    identifier_field: title
+    summary: "{{date}}　{{title}}"
+    media_folder: /media/knowledge
+    public_folder: /media/knowledge
+    fields: *article
+
+  - name: settings
+    label: 據點與網站設定
+    format: json
+    files:
+      - name: dealers
+        label: 經銷據點
+        file: content/dealers.json
+        fields:
+          - name: dealers
+            label: 經銷商
+            label_singular: 經銷商
+            widget: list
+            collapsed: true
+            summary: "{{name}}　{{address}}"
+            fields:
+              - { name: name, label: 店名, widget: string }
+              - { name: region, label: 區域標示, widget: select, options: [北部, 中部, 南部, 東部] }
+              - { name: areas, label: 篩選分區, widget: select, multiple: true, options: [北區, 桃竹苗區, 中彰投區, 南區, 宜花區] }
+              - { name: tel, label: 電話, widget: string }
+              - { name: fax, label: 傳真, widget: string, required: false }
+              - { name: address, label: 地址, widget: string, hint: "「地圖導航」按鈕會用這個地址開啟 Google 地圖。" }
+      - name: site
+        label: 首頁與聯絡資訊
+        file: content/site.json
+        media_folder: /media/scenes
+        public_folder: /media/scenes
+        fields:
+          - { name: name, label: 網站名稱, widget: string }
+          - { name: company, label: 公司名稱, widget: string }
+          - { name: description, label: 網站簡介（搜尋引擎用）, widget: text }
+          - { name: address, label: 地址, widget: string }
+          - { name: zip, label: 郵遞區號, widget: string, required: false }
+          - { name: tel, label: 電話, widget: string }
+          - { name: fax, label: 傳真, widget: string, required: false }
+          - { name: fax2, label: 傳真 2, widget: string, required: false }
+          - { name: email, label: 電子信箱, widget: string }
+          - { name: home_title, label: 首頁大標語, widget: text, hint: "可分兩行。" }
+          - { name: home_text, label: 首頁大標語下方說明, widget: text }
+          - { name: home_about_title, label: 首頁「關於」標題, widget: text }
+          - { name: home_about_text, label: 首頁「關於」內文, widget: text }
+          - name: hero
+            label: 首頁輪播大圖
+            label_singular: 大圖
+            widget: list
+            hint: "建議 3 到 5 張橫式照片，寬度 2400 像素以上，畫面上不要有文字。"
+            fields:
+              - { name: image, label: 圖片, widget: image }
+          - { name: page_banners, label: 內頁上方橫幅圖, widget: image, multiple: true, hint: "各內頁標題後面的背景圖，會自動輪流使用。" }
+      - name: about
+        label: 關於我們（簡介、大事紀、證書）
+        file: content/about.json
+        media_folder: /media/certs
+        public_folder: /media/certs
+        fields:
+          - { name: heading, label: 公司簡介標題, widget: text }
+          - { name: text, label: 公司簡介內文, widget: text, hint: "段落之間空一行。" }
+          - { name: image, label: 公司簡介圖片, widget: image, required: false }
+          - name: facts
+            label: 重點數字
+            label_singular: 項目
+            widget: list
+            summary: "{{big}}　{{small}}"
+            fields:
+              - { name: big, label: 大字, widget: string }
+              - { name: small, label: 小字說明, widget: string }
+          - name: history
+            label: 歷年大事紀
+            label_singular: 年度
+            widget: list
+            collapsed: true
+            summary: "{{year}}　{{text}}"
+            fields:
+              - { name: year, label: 西元年, widget: string }
+              - { name: text, label: 事蹟, widget: text, hint: "一行一件事。" }
+          - name: certs
+            label: 認證與證書
+            label_singular: 證書
+            widget: list
+            collapsed: true
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: 名稱, widget: string }
+              - { name: image, label: 證書圖片, widget: image }

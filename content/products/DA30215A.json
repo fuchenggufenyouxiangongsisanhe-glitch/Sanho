@@ -1,0 +1,27 @@
+{
+  "name": "DA30215A",
+  "no": "DA30215A",
+  "series": "90",
+  "order": 4,
+  "spec": [
+    "17片/箱",
+    "26.5公斤",
+    "36片/坪"
+  ],
+  "features": [
+    "吸水率低",
+    "耐磨耗",
+    "強度高",
+    "防滑度高"
+  ],
+  "spaces": [
+    "室內地板",
+    "室內牆壁"
+  ],
+  "laying": [
+    "齊貼"
+  ],
+  "cover": "/media/products/swatch/1561614951121565407.png",
+  "brick": "/media/products/brick/DA30215_1000X500.png",
+  "scene": "/media/products/scene/1561614951819588507.jpg"
+}

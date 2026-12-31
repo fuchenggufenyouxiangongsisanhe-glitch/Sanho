@@ -1,0 +1,28 @@
+{
+  "title": "六角磚",
+  "category": "石英磚",
+  "order": 24,
+  "cover": "/media/works/24/1601447366681741398.jpg",
+  "photos": [
+    {
+      "image": "/media/works/24/1601447089597880620.jpg",
+      "caption": "高雄民宅翻修-1"
+    },
+    {
+      "image": "/media/works/24/1601447089861235548.jpg",
+      "caption": "高雄民宅翻修-2"
+    },
+    {
+      "image": "/media/works/24/1601447090521450766.jpg",
+      "caption": "台中翻修-1"
+    },
+    {
+      "image": "/media/works/24/1601447090527761108.jpg",
+      "caption": "台北民宅翻修-1"
+    },
+    {
+      "image": "/media/works/24/1601447090995689253.jpg",
+      "caption": "台北民宅翻修-2"
+    }
+  ]
+}

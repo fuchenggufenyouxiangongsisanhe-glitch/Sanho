@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block main %}
+{{ m.pagehead('PROJECTS', '作品實照', [{'label':'作品實照'}], banner, '三和磁磚在各地建築、住宅與展場的實際應用。') }}
+<section class="sec sec-tight">
+  <div class="wrap">
+    <div class="tabs" role="tablist" data-tabs="works">
+      <button type="button" class="tab is-on" data-v="">全部</button>
+      {% for c in cats %}<button type="button" class="tab" data-v="{{ c.cid }}">{{ c.name }}</button>{% endfor %}
+    </div>
+    <div class="grid grid-3" data-tab-target="works">
+      {% for a in albums %}
+      <a class="card album-card" href="{{ root }}{{ a.href }}" data-cat="{{ a.cid }}">
+        <div class="card-img is-photo">{{ m.img(a.cover_m, alt=a.title, size='full') }}</div>
+        <div class="card-body"><p class="card-meta">{{ a.cat }} · {{ a.photos|length }} 張照片</p><h3>{{ a.title }}</h3></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{{ m.cta() }}
+{% endblock %}

@@ -1,0 +1,32 @@
+{
+  "name": "PM3652A",
+  "no": "PM3652A",
+  "series": "7",
+  "order": 6,
+  "spec": [
+    "＊299*299 mm",
+    "15片/箱，22公斤",
+    "36片/坪",
+    "＊299*600 mm",
+    "8片/箱，29公斤",
+    "18片/坪",
+    "＊版岩模面"
+  ],
+  "features": [
+    "吸水率低",
+    "耐磨耗",
+    "易清洗",
+    "強度高"
+  ],
+  "spaces": [
+    "室內地板",
+    "室內牆壁"
+  ],
+  "laying": [
+    "齊貼",
+    "8:2貼法"
+  ],
+  "cover": "/media/products/swatch/1450924281218656135.jpg",
+  "brick": "/media/products/brick/PM3652.jpg",
+  "scene": "/media/products/scene/1450924281395620762.jpg"
+}

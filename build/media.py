@@ -1,0 +1,78 @@
+"""Image pipeline: images uploaded to /media -> optimised site assets (large + thumbnail)."""
+import hashlib, os, sys, json, shutil
+from concurrent.futures import ProcessPoolExecutor
+from PIL import Image, ImageOps
+SRC = ''    # set by gen.py: repository root
+OUT = ''    # set by gen.py: dist/assets/media/
+SITE = ''   # set by gen.py: dist/
+FULL, THUMB = 1800, 720
+
+def key(u):
+    return hashlib.md5(u.encode('utf-8')).hexdigest()[:14]
+
+def one(job):
+    u, SRC, OUT = job
+    src = SRC + u
+    if not os.path.isfile(src):
+        return u, None
+    k = key(u)
+    meta_p = OUT + 'meta/' + k + '.json'
+    if os.path.exists(meta_p):
+        return u, json.load(open(meta_p))
+    try:
+        im = Image.open(src)
+        im = ImageOps.exif_transpose(im)
+        # every content image is a photo or a tile picture: flatten transparency onto white
+        if im.mode in ('RGBA', 'LA') or (im.mode == 'P' and 'transparency' in im.info):
+            im = im.convert('RGBA')
+            bg = Image.new('RGB', im.size, (255, 255, 255))
+            bg.paste(im, mask=im.getchannel('A'))
+            im = bg
+        else:
+            im = im.convert('RGB')
+        alpha = False
+        ext = 'png' if alpha else 'jpg'
+        w, h = im.size
+        out = {'w': w, 'h': h}
+        for name, mx in (('full', FULL), ('thumb', THUMB)):
+            c = im.copy()
+            c.thumbnail((mx, mx), Image.LANCZOS)
+            p = f'{name}/{k}.{ext}'
+            if alpha:
+                c.save(OUT + p, optimize=True)
+            else:
+                c.save(OUT + p, quality=82 if name == 'full' else 78, optimize=True, progressive=True)
+            out[name] = p
+            out[name + '_w'], out[name + '_h'] = c.size
+        json.dump(out, open(meta_p, 'w'))
+        return u, out
+    except Exception as e:
+        return u, {'error': str(e)[:100]}
+
+def build(urls):
+    for d in ('full', 'thumb', 'meta'):
+        os.makedirs(OUT + d, exist_ok=True)
+    res = {}
+    with ProcessPoolExecutor(4) as ex:
+        for u, m in ex.map(one, [(u, SRC, OUT) for u in sorted(set(urls))], chunksize=8):
+            res[u] = m
+    return res
+
+def copy_original(u, dest_dir):
+    """Copy a downloadable original (single tile image) unchanged. Returns site-relative path or None."""
+    src = SRC + u
+    if not os.path.isfile(src):
+        return None
+    ext = os.path.splitext(u)[1].lower() or '.jpg'
+    convert = ext not in ('.jpg', '.jpeg', '.png')   # e.g. WebP saved by the admin: offer a JPG download instead
+    if convert: ext = '.jpg'
+    p = f'assets/downloads/{key(u)}{ext}'
+    dst = SITE + p
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    if not os.path.exists(dst):
+        if convert:
+            try: Image.open(src).convert('RGB').save(dst, quality=92)
+            except Exception: return None
+        else:
+            shutil.copyfile(src, dst)
+    return p

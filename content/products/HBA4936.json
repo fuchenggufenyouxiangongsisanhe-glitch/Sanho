@@ -1,0 +1,27 @@
+{
+  "name": "HBA4936",
+  "no": "HBA4936",
+  "series": "70",
+  "order": 6,
+  "spec": [
+    "100片/箱",
+    "15公斤",
+    "324片/坪"
+  ],
+  "features": [
+    "樣式多變",
+    "色彩豐富"
+  ],
+  "spaces": [
+    "室外牆壁",
+    "女兒牆",
+    "陽台"
+  ],
+  "laying": [
+    "齊貼",
+    "8:2貼法"
+  ],
+  "cover": "/media/products/swatch/1561618783215380343.jpg",
+  "brick": "/media/products/brick/HBA4936-1000x500.png",
+  "scene": "/media/products/scene/1561618783136740608.jpg"
+}

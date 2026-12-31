@@ -1,0 +1,27 @@
+{
+  "name": "F80715T",
+  "no": "F80715T",
+  "series": "120",
+  "order": 5,
+  "spec": [
+    "90 片/箱",
+    "15.3公斤",
+    "220片/坪"
+  ],
+  "features": [
+    "樣式多變",
+    "色彩豐富"
+  ],
+  "spaces": [
+    "室外牆壁",
+    "女兒牆",
+    "陽台"
+  ],
+  "laying": [
+    "齊貼",
+    "8:2貼法"
+  ],
+  "cover": "/media/products/swatch/1748313679733088075.jpg",
+  "brick": "/media/products/brick/F80715T_1000x500.png",
+  "scene": "/media/scenes/F80711-F80712-F80715.jpg"
+}

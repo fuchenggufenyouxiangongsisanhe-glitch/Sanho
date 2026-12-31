@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block main %}
+{{ m.pagehead('CATALOGUE', a.title, [{'label':'電子目錄','href':'catalogs/index.html'},{'label':a.cat},{'label':a.title}], None, '共 ' ~ a.pages_m|length ~ ' 頁' ~ ('，發刊日期 ' ~ a.date if a.date else '') ~ '。點選頁面可放大。') }}
+<section class="sec sec-tight">
+  <div class="wrap">
+    <div class="pages">
+      {% for pg in a.pages_m %}
+      <a href="{{ root }}assets/media/{{ pg.full }}" data-lb="catalog" data-cap="{{ a.title }}　第 {{ loop.index }} 頁">{{ m.img(pg, alt=a.title ~ ' 第 ' ~ loop.index ~ ' 頁', size='full', lazy=not loop.first) }}<span>{{ loop.index }}</span></a>
+      {% endfor %}
+    </div>
+    <p class="backrow"><a class="more more-back" href="{{ root }}catalogs/index.html">返回目錄列表</a></p>
+  </div>
+</section>
+{{ m.cta() }}
+{% endblock %}

@@ -1,0 +1,27 @@
+{
+  "name": "FLT12",
+  "no": "FLT12",
+  "series": "107",
+  "order": 2,
+  "spec": [
+    "尺寸：200x65x8mm",
+    "裝箱：90片/箱",
+    "箱重：19公斤/箱",
+    "※數位噴墨"
+  ],
+  "features": [
+    "吸水率低",
+    "易清洗",
+    "有防滑效果"
+  ],
+  "spaces": [
+    "室內地板",
+    "室外地板"
+  ],
+  "laying": [
+    "自由搭配"
+  ],
+  "cover": "/media/products/swatch/1617695016560927577.jpg",
+  "brick": "/media/products/brick/FLT12-2-.jpg",
+  "scene": "/media/products/scene/1617695017266217602.jpg"
+}

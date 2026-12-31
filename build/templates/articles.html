@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block main %}
+{{ m.pagehead(en, zh, [{'label':zh}], banner, lead) }}
+<section class="sec sec-tight">
+  <div class="wrap">
+    <div class="grid grid-3">
+      {% for a in items %}
+      <a class="card art-card" href="{{ root }}{{ a.href }}">
+        <div class="card-img is-photo">{{ m.img(a.cover_m, alt=a.title, size='full') }}</div>
+        <div class="card-body"><p class="card-meta"><time>{{ a.date }}</time></p><h3>{{ a.title }}</h3></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{{ m.cta() }}
+{% endblock %}

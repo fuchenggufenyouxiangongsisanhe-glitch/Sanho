@@ -1,0 +1,27 @@
+{
+  "name": "F203",
+  "no": "F203",
+  "series": "108",
+  "order": 2,
+  "spec": [
+    "尺寸：200x200x8mm",
+    "裝箱：35片/箱",
+    "箱重：22.6公斤/箱",
+    "※四種模面隨機裝箱"
+  ],
+  "features": [
+    "吸水率低",
+    "易清洗",
+    "有防滑效果"
+  ],
+  "spaces": [
+    "室內地板",
+    "室外地板"
+  ],
+  "laying": [
+    "自由搭配"
+  ],
+  "cover": "/media/products/swatch/1617695280859738682.jpg",
+  "brick": "/media/products/brick/F203.jpg",
+  "scene": "/media/products/scene/1617695280361982636.jpg"
+}

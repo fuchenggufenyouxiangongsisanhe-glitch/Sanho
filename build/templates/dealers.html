@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block main %}
+{{ m.pagehead('WHERE TO BUY', '經銷據點', [{'label':'經銷據點'}], banner, '全台 ' ~ dealers|length ~ ' 家經銷商。選擇地區，或輸入縣市、店名搜尋。') }}
+<section class="sec sec-tight">
+  <div class="wrap">
+    <div class="dealer-tools">
+      <div class="tabs" data-tabs="dealer">
+        <button type="button" class="tab is-on" data-v="">全部</button>
+        {% for g in groups %}<button type="button" class="tab" data-v="{{ g.key }}">{{ g.label }}</button>{% endfor %}
+      </div>
+      <input id="dealer-q" type="search" placeholder="搜尋縣市、地址或店名" aria-label="搜尋經銷據點" autocomplete="off">
+    </div>
+    <ul class="dealers" id="dealers">
+      {% for d in dealers %}
+      <li class="dealer" data-cat="{{ d.group_keys|join(' ') }}" data-q="{{ d.name }} {{ d.address }} {{ d.region }}">
+        <div class="dealer-main">
+          <span class="dealer-region">{{ d.region }}</span>
+          <h2>{{ d.name }}</h2>
+          <p class="dealer-addr">{{ d.address }}</p>
+          <p class="dealer-fax">{% if d.fax %}傳真 {{ d.fax }}{% endif %}</p>
+        </div>
+        <div class="dealer-acts">
+          {% if d.tel %}<a class="btn btn-solid btn-sm" href="tel:{{ d.tel_href }}">{{ d.tel }}</a>{% endif %}
+          <a class="btn btn-line btn-sm" href="{{ d.map_url }}" target="_blank" rel="noopener">地圖導航</a>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="empty" id="dealer-empty" hidden>找不到符合的經銷據點，歡迎直接來電 <a href="tel:{{ site.tel_href }}">{{ site.tel }}</a>。</p>
+  </div>
+</section>
+{% endblock %}

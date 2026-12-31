@@ -1,0 +1,27 @@
+{
+  "name": "HD60206TT",
+  "no": "HD60206TT",
+  "series": "104",
+  "order": 6,
+  "spec": [
+    "2片/箱",
+    "31公斤/箱",
+    "9片/坪"
+  ],
+  "features": [
+    "吸水率低",
+    "耐磨耗",
+    "易清洗",
+    "強度高"
+  ],
+  "spaces": [
+    "室內地板",
+    "室外地板"
+  ],
+  "laying": [
+    "齊貼"
+  ],
+  "cover": "/media/products/swatch/1611621991987165894.jpg",
+  "brick": "/media/products/brick/HD60206_併磚.png",
+  "scene": "/media/products/scene/1611621991565430981.jpg"
+}

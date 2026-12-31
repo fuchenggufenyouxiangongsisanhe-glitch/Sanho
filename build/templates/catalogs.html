@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block main %}
+{{ m.pagehead('CATALOGUE', '電子目錄', [{'label':'電子目錄'}], banner, '線上翻閱各系列型錄，手機上也能直接放大查看。') }}
+<section class="sec sec-tight">
+  <div class="wrap">
+    <div class="tabs" role="tablist" data-tabs="cat">
+      <button type="button" class="tab is-on" data-v="">全部</button>
+      {% for c in cats %}<button type="button" class="tab" data-v="{{ c.cid }}">{{ c.name }}</button>{% endfor %}
+    </div>
+    <div class="grid grid-5" data-tab-target="cat">
+      {% for a in items %}
+      <a class="card cat-card" href="{{ root }}{{ a.href }}" data-cat="{{ a.cid }}">
+        <div class="card-img is-square">{{ m.img(a.cover_m, alt=a.title) }}</div>
+        <div class="card-body"><p class="card-meta">{{ a.cat }}{% if a.date %} · {{ a.date }}{% endif %}</p><h3>{{ a.title }}</h3></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{{ m.cta() }}
+{% endblock %}

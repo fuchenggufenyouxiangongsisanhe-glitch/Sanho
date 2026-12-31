@@ -1,0 +1,52 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block main %}
+<section class="sec sec-top">
+  <div class="wrap">
+    <nav class="crumbs crumbs-plain" aria-label="麵包屑">
+      <a href="{{ root }}index.html">首頁</a><span aria-hidden="true">/</span><a href="{{ root }}products/index.html">產品總覽</a><span aria-hidden="true">/</span><a href="{{ root }}{{ s.href }}">{{ s.name }}</a><span aria-hidden="true">/</span><span>{{ p.name }}</span>
+    </nav>
+    <div class="pd">
+      <div class="pd-media">
+        {% if p.face_m %}
+        <a class="pd-main" href="{{ root }}assets/media/{{ p.face_m.full }}" data-lb="pd" data-cap="{{ p.name }} 磚面">{{ m.img(p.face_m, alt=p.name ~ ' 磚面', size='full', lazy=False) }}</a>
+        {% endif %}
+        {% if p.scene_m %}
+        <a class="pd-scene" href="{{ root }}assets/media/{{ p.scene_m.full }}" data-lb="pd" data-cap="{{ p.name }}">{{ m.img(p.scene_m, alt=p.name ~ ' 鋪貼示意', size='full') }}</a>
+        {% endif %}
+        <p class="note">※ 網頁產品圖檔僅供參考，正確色澤請以現品為準。</p>
+      </div>
+      <div class="pd-info">
+        <p class="eyebrow">{{ s.brand_name }} · {{ s.name }}</p>
+        <h1>{{ p.name }}</h1>
+        <dl class="pd-spec">
+          {% for k, v in p.spec_pairs %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}
+        </dl>
+        {% if p.spec_notes %}<p class="pd-notes">{{ p.spec_notes|join('　') }}</p>{% endif %}
+        {% for k, vals in p.attr_list %}
+        <div class="pd-attr"><h2>{{ k }}</h2><ul class="tags">{% for v in vals %}<li>{{ v }}</li>{% endfor %}</ul></div>
+        {% endfor %}
+        <div class="pd-actions">
+          <a class="btn btn-solid" href="{{ root }}dealers/index.html">查詢經銷據點</a>
+          {% if p.download_path %}<a class="btn btn-line" href="{{ root }}{{ p.download_path }}" download="{{ p.name }}{{ p.download_ext }}">下載單磚圖</a>{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% if others %}
+<section class="sec sec-paper">
+  <div class="wrap">
+    {{ m.head('SAME SERIES', s.name ~ ' 系列其他款式') }}
+    <div class="grid grid-5">
+      {% for o in others %}
+      <a class="card prod-card" href="{{ root }}{{ o.href }}">
+        <div class="card-img is-tile">{{ m.img(o.face_m, alt=o.name) }}</div>
+        <div class="card-body"><h3>{{ o.name }}</h3></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{{ m.cta() }}
+{% endblock %}

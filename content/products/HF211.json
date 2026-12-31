@@ -1,0 +1,27 @@
+{
+  "name": "HF211",
+  "no": "HF211",
+  "series": "109",
+  "order": 4,
+  "spec": [
+    "尺寸：200x200x8mm",
+    "裝箱：35片/箱",
+    "箱重：22.6公斤/箱",
+    "※數位噴墨"
+  ],
+  "features": [
+    "吸水率低",
+    "易清洗",
+    "有防滑效果"
+  ],
+  "spaces": [
+    "室內地板",
+    "室外地板"
+  ],
+  "laying": [
+    "自由搭配"
+  ],
+  "cover": "/media/products/swatch/1701848650987253574.jpg",
+  "brick": "/media/products/brick/HF211.png",
+  "scene": "/media/products/scene/1701848756783363122.jpg"
+}

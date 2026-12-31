@@ -1,0 +1,27 @@
+{
+  "name": "HD660025TT",
+  "no": "HD660025TT",
+  "series": "103",
+  "order": 5,
+  "spec": [
+    "4片/箱",
+    "31公斤/箱",
+    "9片/坪"
+  ],
+  "features": [
+    "吸水率低",
+    "耐磨耗",
+    "易清洗",
+    "強度高"
+  ],
+  "spaces": [
+    "室內地板",
+    "室外地板"
+  ],
+  "laying": [
+    "齊貼"
+  ],
+  "cover": "/media/products/swatch/1611301325602039401.jpg",
+  "brick": "/media/products/brick/HD660025TT-拼磚.png",
+  "scene": "/media/scenes/HD660025TT-HD660026TT.jpg"
+}

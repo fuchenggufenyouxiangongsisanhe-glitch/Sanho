@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block main %}
+{{ m.pagehead('PROJECTS', a.title, [{'label':'作品實照','href':'works/index.html'},{'label':a.cat},{'label':a.title}], None, a.photos|length ~ ' 張照片，點選可放大瀏覽。') }}
+<section class="sec sec-tight">
+  <div class="wrap">
+    <div class="gallery">
+      {% for ph in a.photos %}{% if ph.m %}
+      <a href="{{ root }}assets/media/{{ ph.m.full }}" data-lb="album" data-cap="{{ ph.caption_clean }}">{{ m.img(ph.m, alt=ph.caption_clean or a.title) }}</a>
+      {% endif %}{% endfor %}
+    </div>
+    <p class="backrow"><a class="more more-back" href="{{ root }}works/index.html">返回作品列表</a></p>
+  </div>
+</section>
+{% if others %}
+<section class="sec sec-paper">
+  <div class="wrap">
+    {{ m.head('MORE', '其他作品') }}
+    <div class="grid grid-4">
+      {% for o in others %}
+      <a class="card album-card" href="{{ root }}{{ o.href }}">
+        <div class="card-img is-photo">{{ m.img(o.cover_m, alt=o.title) }}</div>
+        <div class="card-body"><h3>{{ o.title }}</h3></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
