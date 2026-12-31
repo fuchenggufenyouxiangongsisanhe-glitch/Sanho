@@ -100,64 +100,92 @@
   ],
   "certs": [
     {
+      "title": "商品驗證登錄證書（應施檢驗）外裝壁磚 7–41",
+      "image": "/media/certs/cert-01.jpg"
+    },
+    {
+      "title": "商品驗證登錄證書（應施檢驗）外裝壁磚 41–60",
+      "image": "/media/certs/cert-02.jpg"
+    },
+    {
+      "title": "正字標記證書 I類 內裝地磚",
+      "image": "/media/certs/cert-03.jpg"
+    },
+    {
+      "title": "正字標記證書 I類 內裝壁磚",
+      "image": "/media/certs/cert-04.jpg"
+    },
+    {
+      "title": "正字標記證書 I類 外裝地磚",
+      "image": "/media/certs/cert-05.jpg"
+    },
+    {
+      "title": "正字標記證書 I類 外裝壁磚",
+      "image": "/media/certs/cert-06.jpg"
+    },
+    {
+      "title": "正字標記證書 II類 內裝地磚",
+      "image": "/media/certs/cert-07.jpg"
+    },
+    {
+      "title": "正字標記證書 II類 內裝壁磚",
+      "image": "/media/certs/cert-08.jpg"
+    },
+    {
+      "title": "正字標記證書 II類 外裝壁磚",
+      "image": "/media/certs/cert-09.jpg"
+    },
+    {
+      "title": "環保標章 Ia類 內裝地磚",
+      "image": "/media/certs/cert-10.jpg"
+    },
+    {
+      "title": "環保標章 Ia類 內裝壁磚",
+      "image": "/media/certs/cert-11.jpg"
+    },
+    {
+      "title": "環保標章 Ia類 外裝地磚",
+      "image": "/media/certs/cert-12.jpg"
+    },
+    {
+      "title": "環保標章 Ia類 外裝壁磚",
+      "image": "/media/certs/cert-13.jpg"
+    },
+    {
+      "title": "環保標章 Ib類 內裝地磚",
+      "image": "/media/certs/cert-14.jpg"
+    },
+    {
+      "title": "環保標章 Ib類 內裝壁磚",
+      "image": "/media/certs/cert-15.jpg"
+    },
+    {
+      "title": "環保標章 Ib類 外裝地磚",
+      "image": "/media/certs/cert-16.jpg"
+    },
+    {
+      "title": "環保標章 Ib類 外裝壁磚",
+      "image": "/media/certs/cert-17.jpg"
+    },
+    {
+      "title": "環保標章 II類 內裝地磚",
+      "image": "/media/certs/cert-18.jpg"
+    },
+    {
+      "title": "環保標章 II類 外裝壁磚",
+      "image": "/media/certs/cert-19.jpg"
+    },
+    {
+      "title": "綠建材標章 輝長岩（Ib類 外裝地磚）",
+      "image": "/media/certs/cert-20.jpg"
+    },
+    {
+      "title": "綠建材標章 黑曜石、碧玄岩（Ia類 外裝地磚）",
+      "image": "/media/certs/cert-21.jpg"
+    },
+    {
       "title": "ISO9001",
       "image": "/media/certs/1568079526806354340.jpg"
-    },
-    {
-      "title": "環保標章-Ib類-內裝地磚",
-      "image": "/media/certs/1618536578121694648.jpg"
-    },
-    {
-      "title": "環保標章-Ib類-內裝壁磚",
-      "image": "/media/certs/1618536578692201168.jpg"
-    },
-    {
-      "title": "環保標章-Ib類-外裝地磚",
-      "image": "/media/certs/1618536578617495960.jpg"
-    },
-    {
-      "title": "環保標章-Ib類-外裝壁磚",
-      "image": "/media/certs/1618536579151897309.jpg"
-    },
-    {
-      "title": "環保標章-II類-內裝地磚",
-      "image": "/media/certs/1618536579613399711.jpg"
-    },
-    {
-      "title": "環保標章-II類-內裝壁磚",
-      "image": "/media/certs/1618536579374013673.jpg"
-    },
-    {
-      "title": "環保標章-II類-外裝壁磚",
-      "image": "/media/certs/1618536579343887979.jpg"
-    },
-    {
-      "title": "正字標記證書-I類-內裝地磚",
-      "image": "/media/certs/1568079527396322271.jpg"
-    },
-    {
-      "title": "正字標記證書-I類-內裝壁磚",
-      "image": "/media/certs/1568079527942081290.jpg"
-    },
-    {
-      "title": "正字標記證書-I類-外裝地磚",
-      "image": "/media/certs/1568079527630551817.jpg"
-    },
-    {
-      "title": "正字標記證書-I類-外裝壁磚",
-      "image": "/media/certs/1568079527423083413.jpg"
-    },
-    {
-      "title": "正字標記證書-II類-內裝地磚",
-      "image": "/media/certs/1568079526230259985.jpg"
-    },
-    {
-      "title": "正字標記證書-II類-內裝壁磚",
-      "image": "/media/certs/1568079526124357747.jpg"
-    },
-    {
-      "title": "正字標記證書-II類-外裝壁磚",
-      "image": "/media/certs/1568079526147779935.jpg"
     }
   ]
 }
