@@ -1,5 +1,5 @@
 {% macro img(m, cls='', alt='', size='thumb', lazy=True, sizes='') -%}
-{% if m %}<img class="{{ cls }}" src="{{ root }}assets/media/{{ m[size] }}" width="{{ m[size ~ '_w'] }}" height="{{ m[size ~ '_h'] }}" alt="{{ alt }}"{% if lazy %} loading="lazy" decoding="async"{% endif %}>{% else %}<span class="noimg {{ cls }}" role="img" aria-label="{{ alt }}"></span>{% endif %}
+{% if m %}<img class="{{ cls }}" src="{{ root }}assets/media/{{ m[size] }}" srcset="{{ srcset(m, size, root) }}" sizes="{{ sizes or ('(max-width: 760px) 50vw, 25vw' if size == 'thumb' else '(max-width: 860px) 100vw, 60vw') }}" width="{{ m[size ~ '_w'] }}" height="{{ m[size ~ '_h'] }}" alt="{{ alt }}"{% if lazy %} loading="lazy" decoding="async"{% endif %}>{% else %}<span class="noimg {{ cls }}" role="img" aria-label="{{ alt }}"></span>{% endif %}
 {%- endmacro %}
 
 {% macro head(en, zh, lead='') -%}
@@ -12,7 +12,7 @@
 
 {% macro pagehead(en, zh, crumbs=[], banner=None, lead='') -%}
 <section class="phead{{ ' has-img' if banner }}">
-  {% if banner %}<img class="phead-bg" src="{{ root }}assets/media/{{ banner.full }}" alt="" width="{{ banner.full_w }}" height="{{ banner.full_h }}">{% endif %}
+  {% if banner %}<img class="phead-bg" src="{{ root }}assets/media/{{ banner.full }}" srcset="{{ srcset(banner, 'full', root) }}" sizes="100vw" alt="" width="{{ banner.full_w }}" height="{{ banner.full_h }}">{% endif %}
   <div class="wrap">
     <nav class="crumbs" aria-label="麵包屑">
       <a href="{{ root }}index.html">首頁</a>{% for c in crumbs %}<span aria-hidden="true">/</span>{% if c.href %}<a href="{{ root }}{{ c.href }}">{{ c.label }}</a>{% else %}<span>{{ c.label }}</span>{% endif %}{% endfor %}
@@ -31,7 +31,7 @@
     <p class="card-meta">{{ s.type_name }}{% if s.size_label %} · {{ s.size_label }}{% endif %}</p>
     <h3>{{ s.name }}</h3>
     <div class="swatches" aria-hidden="true">
-      {% for p in s.products[:6] %}{% if p.swatch_m %}<img src="{{ root }}assets/media/{{ p.swatch_m.thumb }}" alt="" width="28" height="28" loading="lazy">{% endif %}{% endfor %}
+      {% for p in s.products[:6] %}{% if p.swatch_m %}<img src="{{ root }}assets/media/{{ p.swatch_m.small }}" alt="" width="28" height="28" loading="lazy">{% endif %}{% endfor %}
       {% if s.products|length > 6 %}<span>+{{ s.products|length - 6 }}</span>{% endif %}
     </div>
   </div>

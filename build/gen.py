@@ -326,20 +326,46 @@ NAV = [
 # ---------------------------------------------------------------- render
 env = Environment(loader=FileSystemLoader(os.path.join(HERE, 'templates')), autoescape=select_autoescape(['html']),
                   trim_blocks=True, lstrip_blocks=True)
-PAGES, REDIRECTS = [], {}
-def render(path, tpl, old=None, **ctx):
+def srcset(m, size, root):
+    names = ('small', 'thumb') if size == 'thumb' else ('thumb', 'mid', 'full')
+    seen, out = set(), []
+    for n in names:
+        if m.get(n) and m[n] not in seen:
+            seen.add(m[n]); out.append(f"{root}assets/media/{m[n]} {m[n + '_w']}w")
+    return ', '.join(out)
+env.globals['srcset'] = srcset
+PAGES = []
+SITE_URL = (SITE.get('url') or '/').rstrip('/') + '/'
+SITE_PATH = urllib.parse.urlparse(SITE_URL).path or '/'
+PREVIEW = 'github.io' in SITE_URL or 'pages.dev' in SITE_URL    # a preview address: keep it out of search engines
+def ld(obj):
+    return Markup(json.dumps(obj, ensure_ascii=False).replace('</', '<\\/'))
+ORG_LD = {'@context': 'https://schema.org', '@type': 'Organization', 'name': SITE.get('name'), 'legalName': SITE.get('company'), 'url': SITE_URL,
+          'logo': SITE_URL + 'assets/brand/touch-icon.png', 'telephone': SITE.get('tel_href'), 'email': SITE.get('email'), 'foundingDate': '1965',
+          'address': {'@type': 'PostalAddress', 'streetAddress': SITE.get('address'), 'postalCode': SITE.get('zip'), 'addressCountry': 'TW'}}
+def render(path, tpl, **ctx):
     depth = path.count('/')
     root = '../' * depth
+    if path == '404.html': root = SITE_PATH       # served for any missing address, so links must be absolute
+    pretty = re.sub(r'(^|/)index\.html$', r'\1', path)
     base = dict(site=SITE, nav=NAV, types=TYPES_ON, root=root, ver=VER, year=datetime.date.today().year,
-                title='', description='', body_class='', section='', og_image='')
+                title='', description='', body_class='', section='', og_image='', jsonld='', noindex=PREVIEW or path == '404.html',
+                site_url=SITE_URL, canonical='' if path == '404.html' else SITE_URL + pretty,
+                default_og='assets/media/' + HERO[0]['m']['mid'] if HERO else 'assets/brand/touch-icon.png')
     base.update(ctx)
     html = env.get_template(tpl).render(**base)
     html = html.replace('ROOT/', root)
     dst = OUT + path
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     open(dst, 'w', encoding='utf-8').write(html)
-    PAGES.append(path)
-    for o in ([old] if isinstance(old, str) else old or []): REDIRECTS[o] = path
+    if path != '404.html': PAGES.append(path)
+
+def product_ld(p, s):
+    imgs = [SITE_URL + 'assets/media/' + m['full'] for m in (p['face_m'], p['scene_m']) if m]
+    return ld({'@context': 'https://schema.org', '@type': 'Product', 'name': f"{s['name']} {p['name']}", 'sku': p.get('no') or p['name'],
+               'brand': {'@type': 'Brand', 'name': s['brand_name']}, 'category': s['type_name'], 'image': imgs,
+               'description': '、'.join([s['type_name'], p['size_text'] or s['size_full']] + [x for k, v in p['attr_list'] if k == '產品特性' for x in v]),
+               'url': SITE_URL + p['href']})
 
 def main():
     # remove stale pages from an earlier build (processed images are kept as a cache)
@@ -353,11 +379,11 @@ def main():
             featured.append(s); seen_t[s['type_key']] = seen_t.get(s['type_key'], 0) + 1
         if len(featured) == 8: break
     home_works = [a for a in ALBUMS if a['cat'] != '活動照片' and a['cover_m']][:5]
-    render('index.html', 'home.html', body_class='is-home', section='home', hero=HERO, facts=FACTS,
+    render('index.html', 'home.html', body_class='is-home', section='home', jsonld=ld(ORG_LD), hero=HERO, facts=FACTS,
            featured=featured, series_count=len(SERIES), works=home_works, knowledge=KNOW, news=NEWS)
 
     model_index = json.dumps([dict(n=p['name'], s=p['series_obj']['name'], h=p['href'],
-                                   t=(p['swatch_m'] or {}).get('thumb', '')) for p in P.values() if 'series_obj' in p],
+                                   t=(p['swatch_m'] or {}).get('small', '')) for p in P.values() if 'series_obj' in p],
                              ensure_ascii=False).replace('</', '<\\/')
     render('products/index.html', 'products.html', section='products', title='產品總覽',
            series=SERIES, sizes=SIZES, spaces=SPACES, brands=BRANDS, product_count=len(P),
@@ -367,12 +393,13 @@ def main():
         sib = [x for x in SERIES if x['type_key'] == s['type_key'] and x is not s]
         sib.sort(key=lambda x: (x['size_key'] != s['size_key'], -x['order']))
         render(s['href'], 'series.html', section='products', title=f"{s['name']}｜{s['type_name']}", s=s, siblings=sib[:4],
-               description=f"{s['brand_name']} {s['name']} 系列，{s['size_full']}，共 {len(s['products'])} 款。", og_image='assets/media/' + s['thumb']['full'] if s['thumb'] else '')
+               description=f"{s['brand_name']} {s['name']} 系列，{s['size_full']}，共 {len(s['products'])} 款。", og_image='assets/media/' + s['thumb']['mid'] if s['thumb'] else '')
         for p in s['products']:
             others = [o for o in s['products'] if o is not p][:10]
             render(p['href'], 'product.html', section='products', title=f"{p['name']}｜{s['name']}", s=s, p=p, others=others,
                    description=f"{s['brand_name']} {s['name']} {p['name']}" + (f"，尺寸 {p['size_text']}" if p['size_text'] else '') + '。',
-                   og_image='assets/media/' + p['face_m']['full'] if p['face_m'] else '')
+                   og_image='assets/media/' + (p['scene_m'] or p['face_m'])['mid'] if (p['scene_m'] or p['face_m']) else '',
+                   jsonld=product_ld(p, s))
 
     render('works/index.html', 'works.html', section='works', title='作品實照',
            cats=WORK_CATS, albums=ALBUMS, banner=banner_of(None, 1))
@@ -414,8 +441,12 @@ def main():
     # old site addresses -> new pages (used by functions/_middleware.js on Cloudflare Pages)
     if os.path.exists(os.path.join(HERE, 'old-redirects.json')):
         old = json.load(open(os.path.join(HERE, 'old-redirects.json'), encoding='utf-8'))
-        json.dump({k: v for k, v in old.items() if v in PAGES}, open(OUT + 'old-redirects.json', 'w'), ensure_ascii=False)
+        json.dump({k: v for k, v in old.items() if v in PAGES or v == 'index.html'}, open(OUT + 'old-redirects.json', 'w'), ensure_ascii=False)
         json.dump(dict(version=1, include=['/*.php'], exclude=[]), open(OUT + '_routes.json', 'w'))
+    today = datetime.date.today().isoformat()
+    urls = ''.join(f"<url><loc>{SITE_URL}{urllib.parse.quote(re.sub(r'(^|/)index[.]html$', lambda m: m.group(1), p))}</loc><lastmod>{today}</lastmod></url>\n" for p in PAGES)
+    open(OUT + 'sitemap.xml', 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
+    open(OUT + 'robots.txt', 'w').write('User-agent: *\nDisallow: /\n' if PREVIEW else f'User-agent: *\nDisallow: /admin/\nSitemap: {SITE_URL}sitemap.xml\n')
     miss = [u for u, m in M.items() if not m or 'full' not in m]
     print(f'pages {len(PAGES)}  series {len(SERIES)}  products {len(P)}  media ok {len(M) - len(miss)} missing {len(miss)}')
     for u in miss[:15]: print('  missing', u, M[u])

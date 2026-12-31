@@ -8,7 +8,14 @@
 <meta property="og:title" content="{% if title %}{{ title }}｜{% endif %}{{ site.name }}">
 <meta property="og:description" content="{{ description or site.description }}">
 <meta property="og:type" content="website">
-{% if og_image %}<meta property="og:image" content="{{ root }}{{ og_image }}">{% endif %}
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:locale" content="zh_TW">
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">
+<meta property="og:url" content="{{ canonical }}">{% endif %}
+<meta property="og:image" content="{{ site_url }}{{ og_image or default_og }}">
+<meta name="twitter:card" content="summary_large_image">
+{% if noindex %}<meta name="robots" content="noindex">{% endif %}
+{% if jsonld %}<script type="application/ld+json">{{ jsonld }}</script>{% endif %}
 <link rel="icon" href="{{ root }}assets/brand/favicon.png">
 <link rel="apple-touch-icon" href="{{ root }}assets/brand/touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -226,6 +226,7 @@ collections:
         media_folder: /media/scenes
         public_folder: /media/scenes
         fields:
+          - { name: url, label: 網站網址, widget: string, hint: "正式網址，結尾要有斜線，例如 https://www.fuchen.com.tw/ 。換網域時才需要改。" }
           - { name: name, label: 網站名稱, widget: string }
           - { name: company, label: 公司名稱, widget: string }
           - { name: description, label: 網站簡介（搜尋引擎用）, widget: text }

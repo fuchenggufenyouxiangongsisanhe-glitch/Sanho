@@ -5,7 +5,8 @@ from PIL import Image, ImageOps
 SRC = ''    # set by gen.py: repository root
 OUT = ''    # set by gen.py: dist/assets/media/
 SITE = ''   # set by gen.py: dist/
-FULL, THUMB = 1800, 720
+# name, longest side in px, WebP quality
+VARIANTS = (('small', 400, 76), ('thumb', 720, 78), ('mid', 1200, 80), ('full', 1800, 82))
 
 def key(u):
     return hashlib.md5(u.encode('utf-8')).hexdigest()[:14]
@@ -16,7 +17,7 @@ def one(job):
     if not os.path.isfile(src):
         return u, None
     k = key(u)
-    meta_p = OUT + 'meta/' + k + '.json'
+    meta_p = OUT + 'meta/' + k + '.v2.json'
     if os.path.exists(meta_p):
         return u, json.load(open(meta_p))
     try:
@@ -30,27 +31,26 @@ def one(job):
             im = bg
         else:
             im = im.convert('RGB')
-        alpha = False
-        ext = 'png' if alpha else 'jpg'
         w, h = im.size
         out = {'w': w, 'h': h}
-        for name, mx in (('full', FULL), ('thumb', THUMB)):
+        prev = None
+        for name, mx, q in VARIANTS:
             c = im.copy()
             c.thumbnail((mx, mx), Image.LANCZOS)
-            p = f'{name}/{k}.{ext}'
-            if alpha:
-                c.save(OUT + p, optimize=True)
+            if prev and c.size == prev[1]:        # source is no bigger than the previous size: reuse that file
+                out[name] = prev[0]
             else:
-                c.save(OUT + p, quality=82 if name == 'full' else 78, optimize=True, progressive=True)
-            out[name] = p
+                out[name] = f'{name}/{k}.webp'
+                c.save(OUT + out[name], 'WEBP', quality=q, method=5)
             out[name + '_w'], out[name + '_h'] = c.size
+            prev = (out[name], c.size)
         json.dump(out, open(meta_p, 'w'))
         return u, out
     except Exception as e:
         return u, {'error': str(e)[:100]}
 
 def build(urls):
-    for d in ('full', 'thumb', 'meta'):
+    for d in ('small', 'thumb', 'mid', 'full', 'meta'):
         os.makedirs(OUT + d, exist_ok=True)
     res = {}
     with ProcessPoolExecutor(4) as ex:
