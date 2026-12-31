@@ -2,7 +2,7 @@
 # 後台網址：https://(網站網址)/admin/
 backend:
   name: github
-  repo: OWNER/REPO          # 上線時改成實際的 GitHub 帳號/倉庫
+  repo: fuchenggufenyouxiangongsisanhe-glitch/Sanho
   branch: main
   commit_messages:
     create: "新增 {{collection}}：{{slug}}"
