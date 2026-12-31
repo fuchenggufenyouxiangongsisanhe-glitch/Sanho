@@ -1,0 +1,28 @@
+{
+  "title": "富春居",
+  "category": "外牆磚",
+  "order": 186,
+  "cover": "",
+  "photos": [
+    {
+      "image": "/media/works/39/01.jpg",
+      "caption": "富春居"
+    },
+    {
+      "image": "/media/works/39/02.jpg",
+      "caption": "富春居"
+    },
+    {
+      "image": "/media/works/39/03.jpg",
+      "caption": "富春居"
+    },
+    {
+      "image": "/media/works/39/04.jpg",
+      "caption": "富春居"
+    },
+    {
+      "image": "/media/works/39/05.jpg",
+      "caption": "富春居"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "台南麗莊",
+  "category": "外牆磚",
+  "order": 180,
+  "cover": "",
+  "photos": [
+    {
+      "image": "/media/works/45/01.jpg",
+      "caption": "台南麗莊"
+    },
+    {
+      "image": "/media/works/45/02.jpg",
+      "caption": "台南麗莊"
+    },
+    {
+      "image": "/media/works/45/03.jpg",
+      "caption": "台南麗莊"
+    },
+    {
+      "image": "/media/works/45/04.jpg",
+      "caption": "台南麗莊"
+    },
+    {
+      "image": "/media/works/45/05.jpg",
+      "caption": "台南麗莊"
+    }
+  ]
+}

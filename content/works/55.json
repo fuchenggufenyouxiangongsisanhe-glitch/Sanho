@@ -1,0 +1,40 @@
+{
+  "title": "六角磚 鋪貼實例",
+  "category": "石英磚",
+  "order": 170,
+  "cover": "",
+  "photos": [
+    {
+      "image": "/media/works/55/01.jpg",
+      "caption": "六角磚"
+    },
+    {
+      "image": "/media/works/55/02.jpg",
+      "caption": "六角磚"
+    },
+    {
+      "image": "/media/works/55/03.jpg",
+      "caption": "六角磚"
+    },
+    {
+      "image": "/media/works/55/04.jpg",
+      "caption": "六角磚"
+    },
+    {
+      "image": "/media/works/55/05.jpg",
+      "caption": "六角磚"
+    },
+    {
+      "image": "/media/works/55/06.jpg",
+      "caption": "六角磚"
+    },
+    {
+      "image": "/media/works/55/07.jpg",
+      "caption": "六角磚"
+    },
+    {
+      "image": "/media/works/55/08.jpg",
+      "caption": "六角磚"
+    }
+  ]
+}

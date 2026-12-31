@@ -1,0 +1,36 @@
+{
+  "title": "嘉盤樸樹",
+  "category": "外牆磚",
+  "order": 198,
+  "cover": "",
+  "photos": [
+    {
+      "image": "/media/works/27/01.jpg",
+      "caption": "嘉盤樸樹"
+    },
+    {
+      "image": "/media/works/27/02.jpg",
+      "caption": "嘉盤樸樹"
+    },
+    {
+      "image": "/media/works/27/03.jpg",
+      "caption": "嘉盤樸樹"
+    },
+    {
+      "image": "/media/works/27/04.jpg",
+      "caption": "嘉盤樸樹"
+    },
+    {
+      "image": "/media/works/27/05.jpg",
+      "caption": "嘉盤樸樹"
+    },
+    {
+      "image": "/media/works/27/06.jpg",
+      "caption": "嘉盤樸樹"
+    },
+    {
+      "image": "/media/works/27/07.jpg",
+      "caption": "嘉盤樸樹"
+    }
+  ]
+}
