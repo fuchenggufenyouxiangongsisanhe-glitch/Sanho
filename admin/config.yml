@@ -162,10 +162,11 @@ collections:
     public_folder: /media/catalogs
     fields:
       - { name: title, label: 目錄名稱, widget: string }
-      - { name: category, label: 分類, widget: select, options: [石英磚, 石英外牆磚, 石質外牆磚], default: 石英磚 }
+      - { name: category, label: 分類, widget: select, options: [石英磚, 石英外牆磚, 石質外牆磚, 樓梯磚, 六角磚], default: 石英磚 }
       - { name: date, label: 發行年月, widget: string, required: false, hint: "格式 2026-12", pattern: ["^\\d{4}-\\d{2}$", "請填 西元年-月，例如 2026-12"] }
       - { name: cover, label: 封面, widget: image, required: false, hint: "不放的話自動用第一頁。" }
       - { name: pages, label: 內頁（依頁碼順序）, widget: image, multiple: true }
+      - { name: series, label: 對應系列編號, widget: string, required: false, hint: "自動產生的目錄會填，一般不用改。" }
 
   - name: news
     label: 最新消息

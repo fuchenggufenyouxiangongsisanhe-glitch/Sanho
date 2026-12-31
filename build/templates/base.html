@@ -45,7 +45,10 @@
         </li>
       {% endfor %}
       </ul>
-      <a class="nav-tel" href="tel:{{ site.tel_href }}">{{ site.tel }}</a>
+      <div class="nav-contact">
+        <a class="nav-tel" href="tel:{{ site.tel_href }}"><span>TEL</span>{{ site.tel }}</a>
+        {% if site.fax %}<span class="nav-fax"><span>FAX</span>{{ site.fax }}</span>{% endif %}
+      </div>
     </nav>
     <button class="burger" id="burger" type="button" aria-label="開啟選單" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
