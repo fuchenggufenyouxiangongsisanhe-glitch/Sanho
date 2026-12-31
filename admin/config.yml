@@ -15,7 +15,7 @@ locale: zh-TW
 editor:
   preview: false
 app_title: 三和磁磚 網站管理後台
-logo_url: /assets/brand/touch-icon.png
+logo_url: ../assets/brand/touch-icon.png
 
 media_folder: /media/uploads
 public_folder: /media/uploads
