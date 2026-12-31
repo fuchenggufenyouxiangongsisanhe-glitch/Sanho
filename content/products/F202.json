@@ -23,5 +23,11 @@
   ],
   "cover": "/media/products/swatch/1617695266177677287.jpg",
   "brick": "/media/products/brick/F202.jpg",
-  "scene": "/media/products/scene/1617695266445720021.jpg"
+  "scene": "/media/products/scene/1617695266445720021.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/F202-F202-terrace.jpg",
+      "label": "戶外露台"
+    }
+  ]
 }

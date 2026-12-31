@@ -23,5 +23,11 @@
   ],
   "cover": "/media/products/swatch/1617695763177123482.jpg",
   "brick": "/media/products/brick/0305_三和交丁S32019T-01.jpg",
-  "scene": "/media/products/scene/1617695763393746384.jpg"
+  "scene": "/media/products/scene/1617695763393746384.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/S32019T-S32019T-facade.jpg",
+      "label": "建築外牆"
+    }
+  ]
 }

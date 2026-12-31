@@ -28,5 +28,15 @@
   ],
   "cover": "/media/products/swatch/1563343023800601647.jpg",
   "brick": "/media/products/brick/AP6305_1563343023977068267.jpg",
-  "scene": "/media/products/scene/1563343023007457861.jpg"
+  "scene": "/media/products/scene/1563343023007457861.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/AP6305T-AP6305T-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/AP6305T-AP6305T-bath.jpg",
+      "label": "浴室"
+    }
+  ]
 }

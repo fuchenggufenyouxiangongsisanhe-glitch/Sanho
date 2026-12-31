@@ -23,5 +23,15 @@
   ],
   "cover": "/media/products/swatch/1611621921258797684.jpg",
   "brick": "/media/products/brick/HD60201_併磚.png",
-  "scene": "/media/scenes/福和厚磚_HD60205TT-HD60201T-合.jpg"
+  "scene": "/media/scenes/福和厚磚_HD60205TT-HD60201T-合.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/HD60201T-HD60201T-terrace.jpg",
+      "label": "戶外露台"
+    },
+    {
+      "image": "/media/sim/HD60201T-HD60201T-living.jpg",
+      "label": "客廳"
+    }
+  ]
 }

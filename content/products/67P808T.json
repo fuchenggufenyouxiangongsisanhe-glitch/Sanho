@@ -23,5 +23,11 @@
   ],
   "cover": "/media/products/swatch/1561621389096820453.jpg",
   "brick": "/media/products/brick/67P808特-1000.jpg",
-  "scene": "/media/products/scene/1561621389804815111.jpg"
+  "scene": "/media/products/scene/1561621389804815111.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/67P808T-67P808T-facade.jpg",
+      "label": "建築外牆"
+    }
+  ]
 }

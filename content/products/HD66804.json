@@ -23,5 +23,19 @@
   ],
   "cover": "/media/products/swatch/1797321073331513409.jpg",
   "brick": "/media/products/brick/HD66804_1000x500.png",
-  "scene": "/media/products/scene/1797321073308747916.jpg"
+  "scene": "/media/products/scene/1797321073308747916.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/HD66804-HD66804-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/HD66804-HD66804-bath.jpg",
+      "label": "浴室"
+    },
+    {
+      "image": "/media/sim/HD66804-HD66804-terrace.jpg",
+      "label": "戶外露台"
+    }
+  ]
 }

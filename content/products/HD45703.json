@@ -24,5 +24,15 @@
   ],
   "cover": "/media/products/swatch/1561617009168495651.jpg",
   "brick": "/media/products/brick/HD45703-1000x500.png",
-  "scene": "/media/scenes/Y62100-HD45703效果圖.jpg"
+  "scene": "/media/scenes/Y62100-HD45703效果圖.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/HD45703-HD45703-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/HD45703-HD45703-bath.jpg",
+      "label": "浴室"
+    }
+  ]
 }

@@ -23,5 +23,11 @@
   ],
   "cover": "/media/products/swatch/1701848668292478781.jpg",
   "brick": "/media/products/brick/HF210.png",
-  "scene": "/media/products/scene/1701848748638077120.jpg"
+  "scene": "/media/products/scene/1701848748638077120.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/HF210-HF210-terrace.jpg",
+      "label": "戶外露台"
+    }
+  ]
 }

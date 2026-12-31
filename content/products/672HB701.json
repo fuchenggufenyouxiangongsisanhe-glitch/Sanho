@@ -23,5 +23,11 @@
   ],
   "cover": "/media/products/swatch/1561621185036291762.jpg",
   "brick": "/media/products/brick/672HB701-1000x500.png",
-  "scene": "/media/products/scene/1561621185986992189.jpg"
+  "scene": "/media/products/scene/1561621185986992189.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/672HB701-672HB701-facade.jpg",
+      "label": "建築外牆"
+    }
+  ]
 }

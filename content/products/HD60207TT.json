@@ -23,5 +23,15 @@
   ],
   "cover": "/media/products/swatch/1748313977362531488.jpg",
   "brick": "/media/products/brick/HD60207TT_hires.jpg",
-  "scene": "/media/products/scene/1748313946026344945.jpg"
+  "scene": "/media/products/scene/1748313946026344945.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/HD60207TT-HD60207TT-terrace.jpg",
+      "label": "戶外露台"
+    },
+    {
+      "image": "/media/sim/HD60207TT-HD60207TT-living.jpg",
+      "label": "客廳"
+    }
+  ]
 }

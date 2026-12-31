@@ -23,5 +23,19 @@
   ],
   "cover": "/media/products/swatch/1597303152520179760.jpg",
   "brick": "/media/products/brick/HD660016TT_併磚.png",
-  "scene": "/media/scenes/HD660016TT-合.jpg"
+  "scene": "/media/scenes/HD660016TT-合.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/HD660016TT-HD660016TT-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/HD660016TT-HD660016TT-bath.jpg",
+      "label": "浴室"
+    },
+    {
+      "image": "/media/sim/HD660016TT-HD660016TT-terrace.jpg",
+      "label": "戶外露台"
+    }
+  ]
 }

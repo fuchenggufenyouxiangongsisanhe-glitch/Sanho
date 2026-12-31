@@ -181,6 +181,7 @@ for pid, p in sorted(P.items()):
     used_slugs.add(slug.lower())
     p['href'] = f'products/{slug}.html'
     p['scene_m'] = mm(p.get('scene'))
+    p['sims_m'] = [dict(m=mm(x.get('image')), label=x.get('label') or '') for x in p.get('sims') or [] if isinstance(x, dict) and mm(x.get('image'))]
     p['scene_big'] = bool(p['scene_m'] and p['scene_m'].get('w', 0) >= 1200)
     brick = mm(p.get('brick'))
     p['cover_m'] = mm(p.get('cover'))

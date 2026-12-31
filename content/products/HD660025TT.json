@@ -23,5 +23,19 @@
   ],
   "cover": "/media/products/swatch/1611301325602039401.jpg",
   "brick": "/media/products/brick/HD660025TT-拼磚.png",
-  "scene": "/media/scenes/HD660025TT-HD660026TT.jpg"
+  "scene": "/media/scenes/HD660025TT-HD660026TT.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/HD660025TT-HD660025TT-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/HD660025TT-HD660025TT-bath.jpg",
+      "label": "浴室"
+    },
+    {
+      "image": "/media/sim/HD660025TT-HD660025TT-terrace.jpg",
+      "label": "戶外露台"
+    }
+  ]
 }

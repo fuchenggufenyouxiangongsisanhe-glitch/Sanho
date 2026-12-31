@@ -23,5 +23,19 @@
   ],
   "cover": "/media/products/swatch/1597303273700267839.jpg",
   "brick": "/media/products/brick/HD660011_併磚_1597303273500269644.png",
-  "scene": "/media/products/scene/1597303273897582949.jpg"
+  "scene": "/media/products/scene/1597303273897582949.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/HD660011-HD660011-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/HD660011-HD660011-bath.jpg",
+      "label": "浴室"
+    },
+    {
+      "image": "/media/sim/HD660011-HD660011-terrace.jpg",
+      "label": "戶外露台"
+    }
+  ]
 }

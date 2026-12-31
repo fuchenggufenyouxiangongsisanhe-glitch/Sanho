@@ -21,5 +21,15 @@
   ],
   "cover": "/media/products/swatch/1612415865978835943.jpg",
   "brick": "/media/products/brick/S17278T_併磚.png",
-  "scene": "/media/products/scene/1612415865108583577.png"
+  "scene": "/media/products/scene/1612415865108583577.png",
+  "sims": [
+    {
+      "image": "/media/sim/S17278T-S17278T-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/S17278T-S17278T-bath.jpg",
+      "label": "浴室"
+    }
+  ]
 }

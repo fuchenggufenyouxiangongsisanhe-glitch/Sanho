@@ -28,5 +28,15 @@
   ],
   "cover": "/media/products/swatch/1451891585156019945.jpg",
   "brick": "/media/products/brick/LM3616-2.jpg",
-  "scene": "/media/products/scene/1451891585248642687.jpg"
+  "scene": "/media/products/scene/1451891585248642687.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/LM3616A-75-LM3616A-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/LM3616A-75-LM3616A-bath.jpg",
+      "label": "浴室"
+    }
+  ]
 }

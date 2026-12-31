@@ -23,5 +23,15 @@
   ],
   "cover": "/media/products/swatch/1611621991987165894.jpg",
   "brick": "/media/products/brick/HD60206_併磚.png",
-  "scene": "/media/products/scene/1611621991565430981.jpg"
+  "scene": "/media/products/scene/1611621991565430981.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/HD60206TT-HD60206TT-terrace.jpg",
+      "label": "戶外露台"
+    },
+    {
+      "image": "/media/sim/HD60206TT-HD60206TT-living.jpg",
+      "label": "客廳"
+    }
+  ]
 }

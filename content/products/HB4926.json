@@ -23,5 +23,11 @@
   ],
   "cover": "/media/products/swatch/1561618533088953142.jpg",
   "brick": "/media/products/brick/HB4926_1000x500.png",
-  "scene": "/media/products/scene/1561618533852988909.jpg"
+  "scene": "/media/products/scene/1561618533852988909.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/HB4926-HB4926-facade.jpg",
+      "label": "建築外牆"
+    }
+  ]
 }

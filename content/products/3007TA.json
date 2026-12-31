@@ -26,5 +26,15 @@
   ],
   "cover": "/media/products/swatch/1451889333834450926.jpg",
   "brick": "/media/products/brick/3007_1451889334474563296.jpg",
-  "scene": "/media/products/scene/1451889334502734848.jpg"
+  "scene": "/media/products/scene/1451889334502734848.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/3007TA-3007TA-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/3007TA-3007TA-bath.jpg",
+      "label": "浴室"
+    }
+  ]
 }

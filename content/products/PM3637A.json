@@ -28,5 +28,15 @@
   ],
   "cover": "/media/products/swatch/1450925381978672023.jpg",
   "brick": "/media/products/brick/PM3637.jpg",
-  "scene": "/media/products/scene/1450925381200745598.jpg"
+  "scene": "/media/products/scene/1450925381200745598.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/PM3637A-PM3637A-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/PM3637A-PM3637A-bath.jpg",
+      "label": "浴室"
+    }
+  ]
 }

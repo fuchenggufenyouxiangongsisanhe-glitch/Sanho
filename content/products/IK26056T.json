@@ -23,5 +23,11 @@
   ],
   "cover": "/media/products/swatch/1797321466535161083.jpg",
   "brick": "/media/products/brick/IK26056T_1000x500.png",
-  "scene": "/media/products/scene/1797321466697414709.jpg"
+  "scene": "/media/products/scene/1797321466697414709.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/IK26056T-IK26056T-facade.jpg",
+      "label": "建築外牆"
+    }
+  ]
 }

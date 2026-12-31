@@ -23,5 +23,11 @@
   ],
   "cover": "/media/products/swatch/1748313083753741968.jpg",
   "brick": "/media/products/brick/F81503_1000x500.png",
-  "scene": "/media/products/scene/1748313083940516772.jpg"
+  "scene": "/media/products/scene/1748313083940516772.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/F81503-F81503-facade.jpg",
+      "label": "建築外牆"
+    }
+  ]
 }

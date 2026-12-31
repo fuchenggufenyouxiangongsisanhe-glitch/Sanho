@@ -85,6 +85,15 @@ collections:
       - { name: brick, label: 單磚／拼磚圖, widget: image, required: false, hint: "產品頁最上方的主圖，也是「下載單磚圖」提供的檔案。" }
       - { name: scene, label: 空間情境圖, widget: image, required: false, hint: "鋪貼在空間裡的照片或合成圖，寬度 2000 像素以上最好。" }
       - { name: cover, label: 小色塊圖, widget: image, required: false, hint: "系列卡片下方的小方塊。沒有的話會自動用單磚圖。" }
+      - name: sims
+        label: 空間模擬圖
+        label_singular: 模擬圖
+        widget: list
+        required: false
+        summary: "{{label}}"
+        fields:
+          - { name: image, label: 圖片, widget: image }
+          - { name: label, label: 空間名稱, widget: string, hint: "例如 客廳、浴室、戶外露台、建築外牆" }
 
   - name: series
     label: 系列

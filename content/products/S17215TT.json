@@ -21,5 +21,15 @@
   ],
   "cover": "/media/products/swatch/1600390541414260083.jpg",
   "brick": "/media/products/brick/S17215TT_併磚.png",
-  "scene": "/media/products/scene/1600390541430471675.png"
+  "scene": "/media/products/scene/1600390541430471675.png",
+  "sims": [
+    {
+      "image": "/media/sim/S17215TT-S17215TT-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/S17215TT-S17215TT-bath.jpg",
+      "label": "浴室"
+    }
+  ]
 }

@@ -24,5 +24,11 @@
   ],
   "cover": "/media/products/swatch/1561618245993299254.jpg",
   "brick": "/media/products/brick/Y62104-1000x500.png",
-  "scene": "/media/products/scene/1561618245404566564.jpg"
+  "scene": "/media/products/scene/1561618245404566564.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/Y62104-Y62104-facade.jpg",
+      "label": "建築外牆"
+    }
+  ]
 }

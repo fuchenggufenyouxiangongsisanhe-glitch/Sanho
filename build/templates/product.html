@@ -60,6 +60,17 @@
         </div>
       </div>
     </div>
+    {% if p.sims_m %}
+    <div class="pd-sims">
+      <div class="pd-sims-head"><h2>空間模擬</h2><p>把這款磚鋪進不同空間的電腦模擬圖，點圖可放大。</p></div>
+      <div class="sim-grid sim-n{{ p.sims_m|length }}">
+        {% for x in p.sims_m %}
+        <a class="sim" href="{{ root }}assets/media/{{ x.m.full }}" data-lb="pd" data-cap="{{ p.name }} {{ x.label }}模擬">{{ m.img(x.m, alt=p.name ~ ' ' ~ x.label ~ '空間模擬', size='mid') }}<span>{{ x.label }}</span></a>
+        {% endfor %}
+      </div>
+      <p class="note">※ 空間模擬為電腦合成示意，磚縫、比例與色澤僅供參考，實際效果請以實品與現場鋪貼為準。</p>
+    </div>
+    {% endif %}
   </div>
 </section>
 {% if others %}

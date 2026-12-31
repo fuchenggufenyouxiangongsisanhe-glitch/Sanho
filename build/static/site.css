@@ -431,3 +431,18 @@ main { padding-top: var(--hdr); }
 .calc-note { font-size: 12px; line-height: 1.7; color: var(--soft); }
 .calc-out small { display: block; font-size: 12px; color: var(--soft); margin-top: 1px; min-height: 1.2em; }
 .calc-field input::-webkit-outer-spin-button, .calc-field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* product: space simulation */
+.pd-sims { margin-top: clamp(40px, 6vw, 72px); padding-top: clamp(28px, 4vw, 44px); border-top: 1px solid var(--line, #e6e3de); }
+.pd-sims-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-bottom: 18px; }
+.pd-sims-head h2 { font-size: clamp(20px, 2.4vw, 26px); font-weight: 500; letter-spacing: .08em; margin: 0; }
+.pd-sims-head p { margin: 0; color: #777; font-size: 14px; }
+.sim-grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sim-grid.sim-n1 { grid-template-columns: minmax(0, 1fr); max-width: 900px; }
+.sim-grid.sim-n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sim { position: relative; display: block; overflow: hidden; background: var(--paper); cursor: zoom-in; aspect-ratio: 16 / 10; }
+.sim img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.sim:hover img { transform: scale(1.03); }
+.sim span { position: absolute; left: 0; bottom: 0; padding: 7px 14px; background: rgba(34, 34, 34, .78); color: #fff; font-size: 13px; letter-spacing: .12em; }
+.pd-sims .note { margin-top: 12px; }
+@media (max-width: 760px) { .sim-grid, .sim-grid.sim-n3 { grid-template-columns: minmax(0, 1fr); } }

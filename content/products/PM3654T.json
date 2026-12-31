@@ -28,5 +28,15 @@
   ],
   "cover": "/media/products/swatch/1451891524081847027.jpg",
   "brick": "/media/products/brick/PM3654-2.jpg",
-  "scene": "/media/products/scene/1451891524774950949.jpg"
+  "scene": "/media/products/scene/1451891524774950949.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/PM3654T-PM3654T-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/PM3654T-PM3654T-bath.jpg",
+      "label": "浴室"
+    }
+  ]
 }

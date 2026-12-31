@@ -23,5 +23,11 @@
   ],
   "cover": "/media/products/swatch/1561618874500463372.jpg",
   "brick": "/media/products/brick/HBT4915_500x1000.png",
-  "scene": "/media/products/scene/1561618874312956763.jpg"
+  "scene": "/media/products/scene/1561618874312956763.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/HBT4915-HBT4915-facade.jpg",
+      "label": "建築外牆"
+    }
+  ]
 }

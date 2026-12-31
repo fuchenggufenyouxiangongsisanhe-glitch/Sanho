@@ -24,5 +24,15 @@
   ],
   "cover": "/media/products/swatch/1563342784682719225.jpg",
   "brick": "/media/products/brick/PD36811_72dpi.png",
-  "scene": "/media/products/scene/1563342784343880457.jpg"
+  "scene": "/media/products/scene/1563342784343880457.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/PD36811-PD36811-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/PD36811-PD36811-bath.jpg",
+      "label": "浴室"
+    }
+  ]
 }

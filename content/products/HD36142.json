@@ -24,5 +24,15 @@
   ],
   "cover": "/media/products/swatch/1561611462786150243.jpg",
   "brick": "/media/products/brick/HD36142-1000x500.png",
-  "scene": "/media/products/scene/1561611462609012093.jpg"
+  "scene": "/media/products/scene/1561611462609012093.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/HD36142-HD36142-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/HD36142-HD36142-bath.jpg",
+      "label": "浴室"
+    }
+  ]
 }

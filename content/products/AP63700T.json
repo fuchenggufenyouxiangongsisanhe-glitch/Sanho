@@ -24,5 +24,15 @@
   ],
   "cover": "/media/products/swatch/1797320809081495093.jpg",
   "brick": "/media/products/brick/AP63700T_1000x500.png",
-  "scene": "/media/products/scene/1797320809597014988.jpg"
+  "scene": "/media/products/scene/1797320809597014988.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/AP63700T-AP63700T-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/AP63700T-AP63700T-bath.jpg",
+      "label": "浴室"
+    }
+  ]
 }

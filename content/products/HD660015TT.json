@@ -23,5 +23,19 @@
   ],
   "cover": "/media/products/swatch/1597303141275233389.jpg",
   "brick": "/media/products/brick/HD660015TT_併磚.png",
-  "scene": "/media/scenes/HD660015TT-合.jpg"
+  "scene": "/media/scenes/HD660015TT-合.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/HD660015TT-HD660015TT-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/HD660015TT-HD660015TT-bath.jpg",
+      "label": "浴室"
+    },
+    {
+      "image": "/media/sim/HD660015TT-HD660015TT-terrace.jpg",
+      "label": "戶外露台"
+    }
+  ]
 }

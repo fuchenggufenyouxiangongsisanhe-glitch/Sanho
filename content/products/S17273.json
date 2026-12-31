@@ -21,5 +21,15 @@
   ],
   "cover": "/media/products/swatch/1600390644271018867.jpg",
   "brick": "/media/products/brick/S17273_併磚.png",
-  "scene": "/media/products/scene/1600390644339538432.png"
+  "scene": "/media/products/scene/1600390644339538432.png",
+  "sims": [
+    {
+      "image": "/media/sim/S17273-S17273-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/S17273-S17273-bath.jpg",
+      "label": "浴室"
+    }
+  ]
 }

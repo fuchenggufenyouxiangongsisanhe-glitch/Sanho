@@ -23,5 +23,19 @@
   ],
   "cover": "/media/products/swatch/1611301429236008951.jpg",
   "brick": "/media/products/brick/HD660022-拼磚.png",
-  "scene": "/media/scenes/HD660022.jpg"
+  "scene": "/media/scenes/HD660022.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/HD660022-HD660022-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/HD660022-HD660022-bath.jpg",
+      "label": "浴室"
+    },
+    {
+      "image": "/media/sim/HD660022-HD660022-terrace.jpg",
+      "label": "戶外露台"
+    }
+  ]
 }

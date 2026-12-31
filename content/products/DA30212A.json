@@ -23,5 +23,15 @@
   ],
   "cover": "/media/products/swatch/1561614922827380433.png",
   "brick": "/media/products/brick/DA30212_1000X500-2-.png",
-  "scene": "/media/products/scene/1561614922434333460.jpg"
+  "scene": "/media/products/scene/1561614922434333460.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/DA30212A-DA30212A-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/DA30212A-DA30212A-bath.jpg",
+      "label": "浴室"
+    }
+  ]
 }

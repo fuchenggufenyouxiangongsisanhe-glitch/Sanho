@@ -23,5 +23,11 @@
   ],
   "cover": "/media/products/swatch/1617695724656253445.jpg",
   "brick": "/media/products/brick/0305_三和交丁S32013-01.jpg",
-  "scene": "/media/products/scene/1617695725725129846.jpg"
+  "scene": "/media/products/scene/1617695725725129846.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/S32013-S32013-facade.jpg",
+      "label": "建築外牆"
+    }
+  ]
 }

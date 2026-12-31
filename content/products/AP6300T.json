@@ -28,5 +28,15 @@
   ],
   "cover": "/media/products/swatch/1563342994795247595.jpg",
   "brick": "/media/products/brick/AP6300_1563342994992548666.jpg",
-  "scene": "/media/products/scene/1563342994184006721.jpg"
+  "scene": "/media/products/scene/1563342994184006721.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/AP6300T-AP6300T-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/AP6300T-AP6300T-bath.jpg",
+      "label": "浴室"
+    }
+  ]
 }

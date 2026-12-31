@@ -27,5 +27,15 @@
   ],
   "cover": "/media/products/swatch/1682573621257394748.jpg",
   "brick": "/media/products/brick/DR3103_拼磚.png",
-  "scene": "/media/products/scene/1748314052738024629.jpg"
+  "scene": "/media/products/scene/1748314052738024629.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/DR3103-DR3103-terrace.jpg",
+      "label": "戶外露台"
+    },
+    {
+      "image": "/media/sim/DR3103-DR3103-living.jpg",
+      "label": "客廳"
+    }
+  ]
 }

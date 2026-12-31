@@ -24,5 +24,11 @@
   ],
   "cover": "/media/products/swatch/1452741232492195326.jpg",
   "brick": "/media/products/brick/BE4964_1452741232008803060.jpg",
-  "scene": "/media/products/scene/1452741232718134254.jpg"
+  "scene": "/media/products/scene/1452741232718134254.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/BE4964-146-BE4964-facade.jpg",
+      "label": "建築外牆"
+    }
+  ]
 }

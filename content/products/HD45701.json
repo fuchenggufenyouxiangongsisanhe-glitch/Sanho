@@ -24,5 +24,15 @@
   ],
   "cover": "/media/products/swatch/1561616984928190137.jpg",
   "brick": "/media/products/brick/HD45701-1000x500.png",
-  "scene": "/media/products/scene/1561616984708193446.jpg"
+  "scene": "/media/products/scene/1561616984708193446.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/HD45701-HD45701-living.jpg",
+      "label": "客廳"
+    },
+    {
+      "image": "/media/sim/HD45701-HD45701-bath.jpg",
+      "label": "浴室"
+    }
+  ]
 }

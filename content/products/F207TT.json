@@ -23,5 +23,11 @@
   ],
   "cover": "/media/products/swatch/1617695335012790400.jpg",
   "brick": "/media/products/brick/F207TT.jpg",
-  "scene": "/media/products/scene/1617695336204818233.jpg"
+  "scene": "/media/products/scene/1617695336204818233.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/F207TT-F207TT-terrace.jpg",
+      "label": "戶外露台"
+    }
+  ]
 }

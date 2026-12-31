@@ -23,5 +23,11 @@
   ],
   "cover": "/media/products/swatch/1561621402648309277.jpg",
   "brick": "/media/products/brick/67P809特-1000.jpg",
-  "scene": "/media/products/scene/1561621402445036512.jpg"
+  "scene": "/media/products/scene/1561621402445036512.jpg",
+  "sims": [
+    {
+      "image": "/media/sim/67P809T-67P809T-facade.jpg",
+      "label": "建築外牆"
+    }
+  ]
 }
