@@ -192,6 +192,11 @@ for pid, p in sorted(P.items()):
     p['attr_list'] = [(k, v) for k, v in (('產品特性', split_vals(p.get('features'))), ('適用空間', p['spaces']), ('建議貼法', split_vals(p.get('laying')))) if v]
     sz = next((v for k, v in p['spec_pairs'] if k == '尺寸'), '')
     p['size_text'] = sz
+    spec_all = ' | '.join(p['spec'])
+    per_ping = re.search(r'([\d.]+)\s*片\s*/\s*坪', spec_all)
+    per_box = re.search(r'(\d+)\s*片\s*/\s*箱', spec_all)
+    kg_box = re.search(r'([\d.]+)\s*公斤', spec_all)
+    p['calc'] = dict(ping=float(per_ping.group(1)) if per_ping else 0, box=int(per_box.group(1)), kg=float(kg_box.group(1)) if kg_box else 0) if per_box else None
     p['download_path'] = media.copy_original(norm_src(p.get('brick')), OUT) if p.get('brick') else None
     p['download_ext'] = os.path.splitext(p['download_path'])[1] if p['download_path'] else ''
 

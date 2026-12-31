@@ -209,4 +209,35 @@
       if (Math.abs(dx) > 60 && set.length > 1) show(i + (dx < 0 ? 1 : -1));
     }, { passive: true });
   })();
+
+  /* ---------- 用量試算 ---------- */
+  d.querySelectorAll('[data-calc]').forEach(function (box) {
+    var ping = parseFloat(box.dataset.ping) || 0, perBox = parseInt(box.dataset.box, 10) || 0, kg = parseFloat(box.dataset.kg) || 0;
+    var area = box.querySelector('[data-calc-area]'), pcsIn = box.querySelector('[data-calc-pcs]');
+    var unit = 'ping', loss = 5, M2_PER_PING = 3.305785;
+    function out(k, v) { var el = box.querySelector('[data-calc-o="' + k + '"]'); if (el) el.textContent = v; }
+    function fmt(n) { return n.toLocaleString('zh-TW'); }
+    function run() {
+      var pcs = 0;
+      if (area) {
+        var a = parseFloat(area.value);
+        if (a > 0) pcs = Math.ceil((unit === 'm2' ? a / M2_PER_PING : a) * ping * (1 + loss / 100) - 1e-9);
+      } else if (pcsIn) { pcs = Math.ceil(parseFloat(pcsIn.value) || 0); }
+      if (!(pcs > 0) || !perBox) { out('pcs', '—'); out('box', '—'); out('kg', '—'); out('sum', ''); return; }
+      var boxes = Math.ceil(pcs / perBox);
+      out('pcs', fmt(pcs) + ' 片'); out('box', fmt(boxes) + ' 箱'); out('sum', '共 ' + fmt(boxes * perBox) + ' 片');
+      if (kg) out('kg', fmt(Math.round(boxes * kg)) + ' 公斤');
+    }
+    function seg(attr, set) {
+      box.querySelectorAll('[' + attr + ']').forEach(function (b) {
+        b.addEventListener('click', function () {
+          box.querySelectorAll('[' + attr + ']').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+          set(b.getAttribute(attr)); run();
+        });
+      });
+    }
+    seg('data-calc-unit', function (v) { unit = v; });
+    seg('data-calc-loss', function (v) { loss = parseFloat(v) || 0; });
+    [area, pcsIn].forEach(function (i) { if (i) i.addEventListener('input', run); });
+  });
 })();
